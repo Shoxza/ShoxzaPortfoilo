@@ -1,12 +1,11 @@
 import type { Site } from './types'
 
-// Site content: profile, projects and crew.
+// Site content: profile, projects and voluntary work (crew).
 // Anything still PENDING blocks launch (see launch.ts).
 export const site: Site = {
   profile: {
     handle: 'Shoxza',
     number: 26,
-    title: 'Junior Web developer',
     tagline: 'Ben Hughes-Tretnes - Web Developer portfolio',
     location: 'NTNU Gjøvik, Norway',
     email: 'benjaminhughes19@hotmail.com',
@@ -264,6 +263,18 @@ export const site: Site = {
       role: 'Web committee leader',
       logo: { src: '/sponsors/darling.svg', alt: 'Darling' },
       seasons: [26, 27],
+    },
+    {
+      org: 'NTNU',
+      role: 'Teaching assistant',
+      logo: { src: '/sponsors/ntnu.svg', alt: 'NTNU' },
+      seasons: [26],
+    },
+    {
+      org: 'NTNU',
+      role: 'Reference group member',
+      logo: { src: '/sponsors/ntnu.svg', alt: 'NTNU' },
+      seasons: [24, 25, 26],
     },
   ],
 }

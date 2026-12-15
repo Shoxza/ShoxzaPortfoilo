@@ -7,7 +7,7 @@ const helmet = readFileSync('src/assets/helmet.svg', 'utf8')
 const attr = (sel: string, a: string) => doc.querySelector(sel)?.getAttribute(a)
 
 test('title has the full name, the handle and the role, and fits in a search result', () => {
-  expect(doc.title).toBe('Ben Hughes-Tretnes (Shoxza) – Junior web developer')
+  expect(doc.title).toBe('Ben Hughes-Tretnes (Shoxza)')
   expect(doc.title.length).toBeLessThanOrEqual(60)
   expect(attr('meta[property="og:title"]', 'content')).toBe(doc.title)
 })

@@ -4,7 +4,7 @@ import { renderAboutPage } from '../src/render/about/page'
 import { MONACO_CORNERS, MONACO_POINTS, MONACO_VIEWBOX, monacoSvg } from '../src/render/about/monaco'
 import { DENIED_MESSAGE, distanceMessage, haversineKm } from '../src/client/about/distance'
 import { readFileSync } from 'node:fs'
-import { clientToViewBox, initDistance, initGameNight, initMonaco, initTickets, nearestCorner } from '../src/client/about/toys'
+import { clientToViewBox, initDistance, hopDelays, initGames, isPlaying, initMonaco, initTickets, nearestCorner } from '../src/client/about/toys'
 import { arcPath, bearing, bearingLabel, clampView, gapLabel, initWorldMap, labelSides, plotOnMap, zoomView } from '../src/client/about/worldmap'
 import { fitView, project } from '../src/render/about/project'
 
@@ -108,34 +108,88 @@ describe('tickets', () => {
     t.click()
     expect(t.getAttribute('aria-pressed')).toBe('true')
     expect(t.classList.contains('flipped')).toBe(true)
-    expect(t.querySelector('.front')?.textContent).toContain(about.tickets[0].fact)
+    expect(t.querySelector('.front')?.textContent).toContain(about.tickets[0].team)
     t.click()
     expect(t.getAttribute('aria-pressed')).toBe('false')
     expect(t.classList.contains('flipped')).toBe(false)
   })
 })
 
-describe('game night', () => {
-  test('draw alternates games, one per click, even when clicked rapidly (Review Focus 2)', () => {
+describe('games I\'m playing', () => {
+  const tiles = () => [...document.querySelectorAll<HTMLElement>('#games li.game')]
+  const presence = (game: string | null) =>
+    document.dispatchEvent(new CustomEvent('presence', { detail: { status: 'online', spotify: null, game } }))
+
+  test('one tile per game, with its name and genre', () => {
     mount()
-    initGameNight(document, about.gameNight.games, { reduced: false })
-    const draw = q<HTMLButtonElement>('button.draw')
-    const face = () => q('.card .card-face').textContent
-    draw.click()
-    expect(face()).toBe('Exploding Kittens')
-    draw.click()
-    expect(face()).toBe('Horrible Therapist')
-    draw.click()
-    expect(face()).toBe('Exploding Kittens')
-    expect(q('.card').classList.contains('shown')).toBe(true)
+    expect(tiles().map(t => [t.querySelector('strong')?.textContent, t.querySelector('.genre')?.textContent])).toEqual(
+      about.games.map(g => [g.name, g.genre]),
+    )
   })
 
-  test('reduced: draw shows the card face without flip classes (Review Focus 4)', () => {
+  test('Discord presence lights up the matching tile, loosely matched, and clears it after', () => {
     mount()
-    initGameNight(document, about.gameNight.games, { reduced: true })
-    q<HTMLButtonElement>('button.draw').click()
-    expect(q('.card .card-face').textContent).toBe('Exploding Kittens')
-    expect(q('.card').classList.contains('flipping')).toBe(false)
+    initGames(document, { reduced: true })
+    const live = () => tiles().filter(t => t.hasAttribute('data-live')).map(t => t.querySelector('strong')?.textContent)
+    presence('Counter Strike 2')
+    expect(live()).toEqual(['Counter-Strike 2'])
+    expect(tiles()[1].querySelector<HTMLElement>('.live')!.hidden).toBe(false)
+    presence('Football Manager 2027')
+    expect(live()).toEqual(['Football Manager 27'])
+    presence(null)
+    expect(live()).toEqual([])
+  })
+
+  test('isPlaying ignores case and punctuation and lets Discord\'s name run longer', () => {
+    expect(isPlaying('BEAT SABER', 'Beat Saber')).toBe(true)
+    expect(isPlaying('F1® 26', 'F1')).toBe(true)
+    expect(isPlaying('Barotrauma', 'League of Legends')).toBe(false)
+    expect(isPlaying(null, 'Barotrauma')).toBe(false)
+    expect(isPlaying('Anything', '')).toBe(false)
+  })
+
+  test('reduced: Pick one for me lands straight away and never picks the same game twice running', () => {
+    mount()
+    let r = 0
+    initGames(document, { reduced: true, random: () => r })
+    const btn = q<HTMLButtonElement>('#games button.pick')
+    btn.click()
+    expect(q('#games .pick-out').textContent).toBe(`Tonight: ${about.games[0].name}`)
+    expect(tiles()[0].hasAttribute('data-picked')).toBe(true)
+    btn.click()
+    expect(q('#games .pick-out').textContent).not.toBe(`Tonight: ${about.games[0].name}`)
+    expect(tiles().filter(t => t.hasAttribute('data-picked'))).toHaveLength(1)
+    r = 0.999
+    btn.click()
+    expect(q('#games .pick-out').textContent).toBe(`Tonight: ${about.games[about.games.length - 1].name}`)
+  })
+
+  test('animated: the roulette hops over the tiles, ignores clicks meanwhile, and lands on the pick', () => {
+    vi.useFakeTimers()
+    try {
+      mount()
+      initGames(document, { reduced: false, random: () => 0.5 })
+      const btn = q<HTMLButtonElement>('#games button.pick')
+      btn.click()
+      expect(btn.getAttribute('aria-disabled')).toBe('true')
+      vi.advanceTimersByTime(300)
+      expect(tiles().some(t => t.hasAttribute('data-hop'))).toBe(true)
+      btn.click() // ignored while spinning
+      vi.advanceTimersByTime(10_000)
+      const picked = tiles().filter(t => t.hasAttribute('data-picked'))
+      expect(picked).toHaveLength(1)
+      expect(tiles().some(t => t.hasAttribute('data-hop'))).toBe(false)
+      expect(q('#games .pick-out').textContent).toBe(`Tonight: ${picked[0].querySelector('strong')?.textContent}`)
+      expect(btn.getAttribute('aria-disabled')).toBe('false')
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  test('hopDelays slow down towards the end', () => {
+    const d = hopDelays(10)
+    expect(d[0]).toBeLessThan(d[9])
+    for (let i = 1; i < d.length; i++) expect(d[i]).toBeGreaterThanOrEqual(d[i - 1])
   })
 })
 

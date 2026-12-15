@@ -6,7 +6,7 @@ import { startTicker } from '../ticker/start'
 import { initCarousel } from '../carousel'
 import { initJourney } from './journey'
 import { initWorldMap } from './worldmap'
-import { initDistance, initGameNight, initMonaco, initTickets } from './toys'
+import { initDistance, initGames, initMonaco, initTickets } from './toys'
 
 function start() {
   initBar(window, document.querySelector<HTMLElement>('[data-bar]'))
@@ -14,7 +14,7 @@ function start() {
   initJourney(document, { reduced })
   initMonaco(document)
   initTickets(document)
-  initGameNight(document, about.gameNight.games, { reduced })
+  initGames(document, { reduced })
   initCarousel(document, { reduced })
   initWorldMap(document)
   initDistance(document, about.gjovik, 'geolocation' in navigator ? navigator.geolocation : undefined)

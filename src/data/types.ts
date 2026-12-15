@@ -50,7 +50,6 @@ export interface CrewRole {
 export interface Profile {
   handle: 'Shoxza'
   number: 26
-  title: string
   tagline: string
   location: string
   email: string

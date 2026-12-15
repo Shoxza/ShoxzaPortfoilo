@@ -1,5 +1,6 @@
 import { initBar } from './bar'
 import { initCarousel } from './carousel'
+import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
 import { initSelection } from './selection'
 import { startTicker } from './ticker/start'
@@ -19,13 +20,15 @@ function start() {
     },
   })
   initCarousel(document, { reduced: prefersReducedMotion() })
+  initGlide(document, { reduced: prefersReducedMotion() })
   startTicker()
 
   // The helmet drive on load is CSS. If animations never tick (a paused or hidden view),
   // finish it so the name is not left covered by the helmet.
-  const id = document.querySelector<HTMLElement>('.hero .id')
-  if (id && typeof id.getAnimations === 'function') {
-    setTimeout(() => id.getAnimations().forEach(a => a.finish()), 2500)
+  // The same for the hero buttons fading in after it.
+  const hero = document.querySelector<HTMLElement>('.hero')
+  if (hero && typeof hero.getAnimations === 'function') {
+    setTimeout(() => hero.getAnimations({ subtree: true }).forEach(a => a.finish()), 2500)
   }
 }
 

@@ -125,9 +125,8 @@ test('all facts are in the static text', () => {
     'Gjøvik Hockey',
     'OKC Thunder',
     'San Diego Padres',
-    'Every couple of weeks with friends.',
-    'Exploding Kittens',
-    'Horrible Therapist',
+    "Games I'm playing",
+    ...about.games.map(g => g.name),
     'Marketer of the Year',
     'Dyplink AS',
     // The stubs' lines live in the data, so check whatever is there now.
@@ -209,7 +208,7 @@ test('Monaco has 13 corners from Sainte Dévote to Anthony Noghès', () => {
 
 test('toy live regions exist for screen readers', () => {
   const doc = mount()
-  for (const sel of ['#game-night .card', '#distance .distance-out'])
+  for (const sel of ['#games .pick-out', '#distance .distance-out'])
     expect(doc.querySelector(sel)?.getAttribute('aria-live')).toBe('polite')
 })
 

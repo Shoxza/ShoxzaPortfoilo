@@ -55,13 +55,31 @@ function tickets(a: About): string {
 </section>`
 }
 
-function gameNight(a: About): string {
-  return `<section id="game-night" class="toy" aria-labelledby="game-h">
-  <h2 id="game-h">Board game night</h2>
-  <p class="game-text">${esc(a.gameNight.text)}</p>
-  <div class="deck">
-    <div class="card" aria-live="polite"><span class="card-face"></span></div>
-    <button class="draw" type="button">Draw a card</button>
+/** Tile colours by genre, from the site's tyre palette. Any other genre gets a neutral grey. */
+export const GENRE_COLORS: Record<string, string> = {
+  'sim racing': 'var(--blue)',
+  moba: 'var(--supersoft)',
+  fps: 'var(--soft)',
+  'co-op survival': 'var(--medium)',
+  'vr rhythm': '#5bc27a',
+  management: 'var(--hard)',
+}
+
+function games(a: About): string {
+  const tiles = a.games
+    .map(
+      g => `<li class="game" data-match="${esc(g.discord ?? g.name)}" style="--g:${GENRE_COLORS[g.genre.toLowerCase()] ?? 'var(--dust)'}">
+        <strong>${esc(g.name)}</strong><span class="meta"><span class="genre">${esc(g.genre)}</span><span class="live" hidden>Live</span></span>
+      </li>`,
+    )
+    .join('')
+  return `<section id="games" class="toy" aria-labelledby="games-h">
+  <h2 id="games-h">Games I'm playing</h2>
+  <p class="note">The one I'm in right now lights up, live from Discord.</p>
+  <ul class="games">${tiles}</ul>
+  <div class="pick-row">
+    <button class="draw pick" type="button">Pick one for me</button>
+    <p class="pick-out" aria-live="polite"></p>
   </div>
 </section>`
 }
@@ -123,5 +141,5 @@ function distance(a: About): string {
 }
 
 export function renderToys(a: About): string {
-  return `<div class="toys">${setup(a)}${tickets(a)}${gameNight(a)}${piper(a)}${distance(a)}</div>`
+  return `<div class="toys">${setup(a)}${tickets(a)}${games(a)}${piper(a)}${distance(a)}</div>`
 }

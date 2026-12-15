@@ -70,13 +70,17 @@ test('features list shows each feature, and is omitted when empty', () => {
   expect(doc.querySelector('#p-poker-dice .features')).toBeNull()
 })
 
-test('crew rows show each season range as one blue tab: GTR 25–27, Darling 26–27', () => {
-  const roles = [...mount().querySelectorAll('#crew ul.crew > li.crew-role')]
-  expect(roles.map(r => text(r.querySelector('.org')))).toEqual(['Gjøvik Technology Racing', 'Darling'])
-  expect(roles.map(r => text(r.querySelector('.seasons [aria-hidden="true"]')))).toEqual(['25–27', '26–27'])
+test('voluntary work rows show each season range as one tab: GTR 25–27, Darling 26–27, NTNU 26 and 24–26', () => {
+  const doc = mount()
+  expect(text(doc.querySelector('#voluntary h2'))).toBe('Voluntary work')
+  const roles = [...doc.querySelectorAll('#voluntary ul.crew > li.crew-role')]
+  expect(roles.map(r => text(r.querySelector('.org')))).toEqual(['Gjøvik Technology Racing', 'Darling', 'NTNU', 'NTNU'])
+  expect(roles.map(r => text(r.querySelector('.seasons [aria-hidden="true"]')))).toEqual(['25–27', '26–27', '26', '24–26'])
   expect(roles.map(r => text(r.querySelector('.seasons .visually-hidden')))).toEqual([
     'Seasons 2025 to 2027',
     'Seasons 2026 to 2027',
+    'Season 2026',
+    'Seasons 2024 to 2026',
   ])
   expect(roles[0].querySelector('img')?.getAttribute('src')).toBe('/sponsors/gtr.webp')
 })
@@ -84,7 +88,7 @@ test('crew rows show each season range as one blue tab: GTR 25–27, Darling 26�
 test('a single season shows just that year', () => {
   const s = clone()
   s.crew[1].seasons = [27]
-  const role = mount(s).querySelectorAll('#crew li.crew-role')[1]
+  const role = mount(s).querySelectorAll('#voluntary li.crew-role')[1]
   expect(text(role.querySelector('.seasons [aria-hidden="true"]'))).toBe('27')
   expect(text(role.querySelector('.seasons .visually-hidden'))).toBe('Season 2027')
 })
@@ -109,7 +113,7 @@ test('contact omits email/LinkedIn while PENDING and always shows GitHub', () =>
 test('no article or crew row carries the hidden attribute (readable without JS)', () => {
   const doc = mount()
   expect(doc.querySelectorAll('article.project').length).toBe(site.projects.length)
-  const content = doc.querySelectorAll('article.project, li.crew-role, #contact, #work, #crew')
+  const content = doc.querySelectorAll('article.project, li.crew-role, #contact, #work, #voluntary')
   expect(content.length).toBe(site.projects.length + site.crew.length + 3)
   for (const el of content) expect(el.closest('[hidden]')).toBeNull()
 })
@@ -122,11 +126,11 @@ test('text from data is escaped: a project named "<b>&" renders as text', () => 
   expect(text(doc.querySelector('#p-raceassistant h2'))).toBe('<b>&')
 })
 
-test('hero shows the title, location and #26 from the profile', () => {
+test('hero shows the location and #26 (no job title) from the profile', () => {
   const doc = mount()
   expect(text(doc.querySelector('h1#name.name'))).toBe('Shoxza')
   expect(doc.querySelector('h1#name')?.hasAttribute('style')).toBe(false)
-  expect(text(doc.querySelector('.who .title'))).toBe(site.profile.title)
+  expect(doc.querySelector('.who .title')).toBeNull()
   expect(text(doc.querySelector('.who .where'))).toBe(site.profile.location)
   expect(text(doc.querySelector('.num'))).toBe('#26')
   expect(doc.querySelector('.top #helmet')).not.toBeNull()
@@ -142,16 +146,24 @@ test('hero: tagline under the name, helmet after the text, scroll cue to the pro
   expect(text(cue)).toBe('Projects')
 })
 
-test('nav has exactly Work → #work, Crew → #crew, About → /about, Contact → #contact', () => {
+test('hero buttons: See projects glides down to #work, About me goes to /about', () => {
+  const btns = [...mount().querySelectorAll<HTMLAnchorElement>('.hero .cta a.btn')]
+  expect(btns.map(b => [text(b), b.getAttribute('href'), b.hasAttribute('data-glide')])).toEqual([
+    ['See projects', '#work', true],
+    ['About me', '/about', false],
+  ])
+})
+
+test('nav has exactly Work → #work, Voluntary → #voluntary, About → /about, Contact → #contact', () => {
   const nav = [...mount().querySelectorAll('header nav a')]
   expect(nav.map(a => [text(a), a.getAttribute('href')])).toEqual([
     ['Work', '#work'],
-    ['Crew', '#crew'],
+    ['Voluntary', '#voluntary'],
     ['About', '/about'],
     ['Contact', '#contact'],
   ])
   const doc = mount()
-  for (const id of ['work', 'crew', 'contact']) expect(doc.getElementById(id)).not.toBeNull()
+  for (const id of ['work', 'voluntary', 'contact']) expect(doc.getElementById(id)).not.toBeNull()
 })
 
 test('the compound legend shows all four tyres', () => {

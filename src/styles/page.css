@@ -182,14 +182,82 @@ main,
   flex-direction: column;
   text-align: right;
 }
-.who .title {
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.2;
-}
 .who .where {
   color: var(--dust);
   font-size: 18px;
+}
+
+/* Hero buttons: a filled blue primary (down to the projects) and an outlined secondary (About). */
+.cta {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 8px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px 0 24px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 112;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    box-shadow 0.25s,
+    transform 0.2s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--chalk);
+  outline-offset: 3px;
+}
+/* The helmet's own blue, a deep navy, so the button reads as part of the livery. */
+.btn--primary {
+  background: var(--helmet-blue);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 0 rgba(42, 79, 143, 0);
+}
+.btn--primary:hover {
+  background: #315a9f;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 0 18px rgba(42, 79, 143, 0.55);
+}
+.btn--ghost {
+  border: 1.5px solid #4b4944;
+  color: var(--chalk);
+  background: rgba(37, 36, 33, 0.5);
+}
+.btn--ghost:hover {
+  border-color: var(--blue);
+  background: var(--kerb);
+}
+.btn-arrow {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.btn:hover .btn-arrow--down,
+.btn:focus-visible .btn-arrow--down {
+  transform: translateY(3px);
+}
+.btn:hover .btn-arrow--right,
+.btn:focus-visible .btn-arrow--right {
+  transform: translateX(4px);
+}
+
+/* Sections reached by a glide link take focus (for keyboards and screen readers) without a ring. */
+[tabindex='-1']:focus {
+  outline: none;
 }
 
 .scroll-cue {
@@ -624,7 +692,7 @@ main,
     display: none;
   }
   .nav {
-    gap: 20px;
+    gap: 16px;
   }
   .hero {
     flex-direction: column;
@@ -633,6 +701,13 @@ main,
   }
   .who {
     text-align: left;
+  }
+  .cta {
+    margin-top: 4px;
+  }
+  .btn {
+    flex: 1 1 auto;
+    justify-content: center;
   }
   /* Phones: the helmet drives along the name's line (not the middle of the whole block), and
      the tagline gets the full width under both instead of wrapping beside the helmet. */
@@ -691,5 +766,13 @@ main,
   }
   .ticker .trunc {
     width: 21ch;
+  }
+}
+
+/* Small phones: four nav links beside the helmet need a touch less room. */
+@media (max-width: 400px) {
+  .nav {
+    gap: 13px;
+    font-size: 14px;
   }
 }

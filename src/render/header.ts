@@ -8,7 +8,7 @@ export function renderNav(page: Page): string {
   const base = page === 'home' ? '' : '/'
   const links: [string, string][] = [
     ['Work', `${base}#work`],
-    ['Crew', `${base}#crew`],
+    ['Voluntary', `${base}#voluntary`],
     ['About', '/about'],
     ['Contact', `${base}#contact`],
   ]
@@ -38,6 +38,11 @@ function renderBar(p: Profile, helmetSvg: string, page: Page): string {
 </header>`
 }
 
+const arrow = (dir: 'down' | 'right') =>
+  `<svg class="btn-arrow btn-arrow--${dir}" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="${
+    dir === 'down' ? 'M8 2.5v10M3.5 8.5 8 13l4.5-4.5' : 'M2.5 8h10M8.5 3.5 13 8l-4.5 4.5'
+  }" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+
 export function renderHeader(p: Profile, helmetSvg: string, page: Page): string {
   if (page === 'about') {
     return `<a class="skip" href="#about">Skip to content</a>
@@ -55,8 +60,12 @@ ${renderBar(p, helmetSvg, 'home')}
       </div>
       <div class="helmet">${helmetSvg}</div>
     </div>
-    <p class="who"><span class="title">${esc(p.title)}</span><span class="where">${esc(p.location)}</span></p>
+    <p class="who"><span class="where">${esc(p.location)}</span></p>
+    <div class="cta">
+      <a class="btn btn--primary" href="#work" data-glide>See projects${arrow('down')}</a>
+      <a class="btn btn--ghost" href="/about">About me${arrow('right')}</a>
+    </div>
   </div>
-  <a class="scroll-cue" href="#work"><span>Projects</span><span class="cue-track" aria-hidden="true"></span></a>
+  <a class="scroll-cue" href="#work" data-glide><span>Projects</span><span class="cue-track" aria-hidden="true"></span></a>
 </div>`
 }

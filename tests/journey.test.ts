@@ -82,3 +82,58 @@ test('not reduced: the line draws once, when the map becomes visible', () => {
   visible[0]()
   expect(animateMock).toHaveBeenCalledTimes(1)
 })
+
+const tip = () => document.querySelector<HTMLElement>('.stop-tip')!
+const tipText = () => [...tip().children].map(c => c.textContent).filter(Boolean).join(' ')
+
+test('the tip is hidden until a stop is hovered, then shows that stop\'s turn, name, year and line', () => {
+  setup()
+  expect(tip().hidden).toBe(true)
+  btn('vestnes').dispatchEvent(new MouseEvent('mouseenter'))
+  expect(tip().hidden).toBe(false)
+  expect(tipText()).toBe('T2 Vestnes 2009 Moved to Norway')
+  expect(tip().style.left).toBe(btn('vestnes').style.left)
+  btn('vestnes').dispatchEvent(new MouseEvent('mouseleave'))
+  expect(tip().hidden).toBe(true)
+})
+
+test('clicking a stop pins its tip: it stays after the pointer leaves, until a click elsewhere', () => {
+  const j = setup()
+  btn('berlin').click()
+  expect(j.pinned()).toBe('berlin')
+  expect(btn('berlin').getAttribute('aria-expanded')).toBe('true')
+  btn('berlin').dispatchEvent(new MouseEvent('mouseleave'))
+  expect(tip().hidden).toBe(false)
+  // Hovering another stop previews it; leaving goes back to the pinned one.
+  btn('ni').dispatchEvent(new MouseEvent('mouseenter'))
+  expect(tipText()).toMatch(/^T1 Ireland/)
+  btn('ni').dispatchEvent(new MouseEvent('mouseleave'))
+  expect(tipText()).toMatch(/^T6 Berlin/)
+  document.body.click()
+  expect(j.pinned()).toBeNull()
+  expect(tip().hidden).toBe(true)
+})
+
+test('clicking the pinned stop again, or Escape, lets go of the tip', () => {
+  const j = setup()
+  btn('berlin').click()
+  btn('berlin').click()
+  expect(j.pinned()).toBeNull()
+  expect(tip().hidden).toBe(true)
+  btn('india').click()
+  document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+  expect(j.pinned()).toBeNull()
+  expect(tip().hidden).toBe(true)
+})
+
+test('the award stop\'s tip carries the trophy', () => {
+  setup()
+  btn('award').dispatchEvent(new MouseEvent('mouseenter'))
+  expect(tip().querySelector('.tip-name svg.trophy')).not.toBeNull()
+})
+
+test('the stop list fills its left column first: half the stops per column', () => {
+  setup()
+  const list = document.querySelector<HTMLElement>('ol.stop-list')!
+  expect(list.style.getPropertyValue('--rows')).toBe(String(Math.ceil(about.stops.length / 2)))
+})

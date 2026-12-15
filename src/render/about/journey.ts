@@ -68,8 +68,9 @@ export function renderJourney(stops: Stop[], alsoOnTheWay: string[]): string {
       <circle class="car" cx="${car.x}" cy="${car.y}" r="8"/>
     </svg>
     ${buttons}
+    <div class="stop-tip" aria-hidden="true" hidden><span class="tip-turn"></span><strong class="tip-name"></strong><span class="tip-year"></span><span class="tip-line"></span></div>
   </div>
-  <ol class="stop-list">${list}</ol>
+  <ol class="stop-list" style="--rows:${Math.ceil(n / 2)}">${list}</ol>
   ${also ? `<p class="also"><b>Also on the way:</b> ${also}.</p>` : ''}
 </section>`
 }

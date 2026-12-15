@@ -26,6 +26,19 @@ export interface Ticket {
   logo?: { src: string; width: number; height: number }
 }
 
+/** A game on the "Games I'm playing" card. */
+export interface Game {
+  name: string
+  /** Shown under the name; also picks the tile's colour (see GENRE_COLORS in render/about/toys.ts). */
+  genre: string
+  /**
+   * How Discord names it, if that differs from `name`. Matched loosely (case, spaces and
+   * punctuation ignored, and Discord's name only has to start with it), so 'Football Manager'
+   * also matches 'Football Manager 2027'.
+   */
+  discord?: string
+}
+
 /** A photo (portrait, Piper's carousel): src, alt, pixel size, optional caption and link. */
 export type Photo = Shot
 
@@ -43,7 +56,7 @@ export interface About {
   alsoOnTheWay: string[]
   setup: { wheel: string; sims: string[]; track: string }
   tickets: Ticket[]
-  gameNight: { text: string; games: [string, string] }
+  games: Game[]
   /** The Piper card is a photo carousel; it only appears once there are photos. */
   pet: { name: string; breed: string; tagline: string; photos: Photo[] }
   gjovik: { lat: number; lon: number }
@@ -86,28 +99,28 @@ export const about: About = {
     {
       team: 'Red Bull Racing',
       league: 'F1',
-      fact: "DUDUDUDU",
+      fact: '',
       colors: ['#121F45', '#ffc906'],
       logo: { src: '/sports/red-bull-racing.webp', width: 150, height: 72 },
     },
     {
       team: 'OKC Thunder',
       league: 'NBA',
-      fact: 'My favorite NBA team',
+      fact: '',
       colors: ['#007ac1', '#ef3b24'],
       logo: { src: '/sports/okc-thunder.svg', width: 247, height: 227 },
     },
     {
       team: 'Gjøvik Hockey',
       league: 'Hockey',
-      fact: 'Hockey team I support in Gjøvik.',
+      fact: '',
       colors: ['#14284b', '#f2b51d'],
       logo: { src: '/sports/gjovik-hockey.webp', width: 106, height: 96 },
     },
     {
       team: 'San Diego Padres',
       league: 'MLB',
-      fact: "They might be cursed",
+      fact: '',
       colors: ['#2f241d', '#ffc425'],
       logo: { src: '/sports/padres.webp', width: 76, height: 96 },
     },
@@ -121,10 +134,17 @@ export const about: About = {
     //   logo: { src: '/sports/team.webp', width: 96, height: 96 },
     // },
   ],
-  gameNight: {
-    text: 'Every couple of weeks with friends. Usually: Exploding Kittens or Horrible Therapist.',
-    games: ['Exploding Kittens', 'Horrible Therapist'],
-  },
+  // Games I'm playing at the moment. The one I'm in right now lights up, live from Discord.
+  games: [
+    { name: 'League of Legends', genre: 'MOBA' },
+    { name: 'Counter-Strike 2', genre: 'FPS' },
+    { name: 'Barotrauma', genre: 'Co-op survival' },
+    { name: 'Football Manager 27', genre: 'Management', discord: 'Football Manager' },
+    { name: 'Beat Saber', genre: 'VR rhythm' },
+    { name: 'F1 26', genre: 'Sim racing', discord: 'F1' },
+    { name: 'Assetto Corsa Competizione', genre: 'Sim racing' },
+    { name: 'Le Mans Ultimate', genre: 'Sim racing' },
+  ],
   // Piper's photos, in carousel order. WebP.
   pet: {
     name: 'Piper',

@@ -70,8 +70,8 @@ export function renderTower(site: Site): string {
     <ol class="runs">${rows}</ol>
     <ul class="legend" aria-label="Tyre colours">${legend}</ul>
   </section>
-  <section id="crew" class="tower-part" aria-labelledby="crew-h">
-    <div class="lbl"><h2 id="crew-h">Crew</h2><span aria-hidden="true">Seasons</span></div>
+  <section id="voluntary" class="tower-part" aria-labelledby="voluntary-h">
+    <div class="lbl"><h2 id="voluntary-h">Voluntary work</h2><span aria-hidden="true">Seasons</span></div>
     <ul class="crew">${crew}</ul>
   </section>
 </div>`

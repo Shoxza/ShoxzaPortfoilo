@@ -117,6 +117,7 @@
 /* Turns: numbered markers on the track. */
 .stop-btn {
   position: absolute;
+  cursor: pointer;
   width: 30px;
   height: 30px;
   margin: -15px 0 0 -15px;
@@ -168,9 +169,81 @@
   transform: scale(1.12);
 }
 
+/* Counts down the left column, then carries on down the right: T1–T6, then T7–T12. */
+/* The tip beside a stop: its turn, name, year and line. Shown on hover or focus, kept on click. */
+.stop-tip {
+  --shift: 0px;
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(260px, 80%);
+  translate: calc(-50% + var(--shift)) calc(-100% - 24px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 2px 10px;
+  padding: 10px 14px 11px;
+  border-radius: 10px;
+  background: rgba(37, 36, 33, 0.96);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px #3a3833, 0 12px 28px rgba(0, 0, 0, 0.45);
+  font-size: 14px;
+  line-height: 1.35;
+  pointer-events: none;
+}
+.stop-tip[hidden] {
+  display: none;
+}
+.stop-tip--below {
+  translate: calc(-50% + var(--shift)) 24px;
+}
+.stop-tip[data-pinned] {
+  pointer-events: auto;
+  box-shadow: 0 0 0 1px var(--blue), 0 12px 28px rgba(0, 0, 0, 0.45), 0 0 18px rgba(71, 129, 215, 0.25);
+}
+.stop-tip .tip-turn {
+  color: var(--blue-text);
+  font-weight: 900;
+}
+.stop-tip[data-status='next'] .tip-turn {
+  color: var(--dust);
+}
+.stop-tip .tip-name {
+  font-weight: 700;
+}
+.stop-tip .tip-name .trophy {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 5px;
+  vertical-align: -2px;
+  color: #f2b51d;
+}
+.stop-tip .tip-year {
+  color: var(--dust);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.stop-tip .tip-year:empty {
+  display: none;
+}
+.stop-tip .tip-line {
+  grid-column: 2 / 4;
+  color: var(--dust);
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+.stop-tip--in {
+  animation: tip-in 0.16s ease-out;
+}
 .stop-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 6), auto);
+  grid-auto-flow: column;
   gap: 4px 28px;
   margin-top: 18px;
 }
@@ -288,8 +361,7 @@
 .corner-step:hover {
   box-shadow: inset 0 0 0 1.5px var(--blue);
 }
-.toy .note,
-.game-text {
+.toy .note {
   color: var(--dust);
   font-size: 15px;
 }
@@ -449,34 +521,86 @@
   transform: rotateX(0);
 }
 
-/* game night deck */
-.deck {
+/* games I'm playing: two to a row, a genre colour down each tile's left edge */
+.games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.game {
+  display: grid;
+  align-content: center;
+  gap: 1px;
+  min-height: 56px;
+  padding: 8px 12px 8px 15px;
+  border-radius: 8px;
+  background: #2c2b28;
+  box-shadow: inset 3px 0 0 var(--g);
+  transition: box-shadow 0.2s, background-color 0.2s, transform 0.2s;
+}
+.game strong {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.game .genre {
+  font-size: 12.5px;
+  color: var(--dust);
+}
+.game[data-hop] {
+  background: #34332f;
+  box-shadow: inset 3px 0 0 var(--g), inset 0 0 0 1.5px var(--chalk);
+}
+.game[data-picked] {
+  background: #2a3346;
+  box-shadow: inset 3px 0 0 var(--g), inset 0 0 0 1.5px var(--blue), 0 0 16px rgba(71, 129, 215, 0.35);
+  transform: scale(1.02);
+}
+/* Playing it right now (Discord): a green ring and a LIVE pill in the corner. */
+.game[data-live] {
+  box-shadow: inset 3px 0 0 var(--g), inset 0 0 0 1.5px #5bc27a, 0 0 14px rgba(91, 194, 122, 0.3);
+}
+.game .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+.game .live {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #5bc27a;
+}
+.game .live[hidden] {
+  display: none;
+}
+.game .live::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: live-pulse 1.6s ease-in-out infinite;
+}
+@keyframes live-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.pick-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 14px;
 }
-.card {
-  width: 104px;
-  height: 140px;
-  border-radius: 10px;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 10px;
-  font-weight: 800;
-  font-size: 15px;
-  line-height: 1.15;
-  background: #2c2b28;
-  box-shadow: inset 0 0 0 2px #4a4843, inset 0 0 0 7px #2c2b28, inset 0 0 0 8px #4a4843;
-  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1), background 0.2s;
-}
-.card.shown {
-  background: var(--chalk);
-  color: var(--asphalt);
-  box-shadow: inset 0 0 0 2px var(--blue);
-}
-.card.flipping {
-  transform: rotateY(90deg);
+.pick-out {
+  font-weight: 700;
+  min-height: 1.5em;
 }
 
 /* Piper */
@@ -769,6 +893,8 @@
   }
   .stop-list {
     grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
   .toys {
     grid-template-columns: minmax(0, 1fr);
@@ -809,15 +935,22 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .stop-tip--in {
+    animation: none;
+  }
   .monaco-line,
-  .ticket .front,
-  .ticket .back,
   .world .pin .pulse {
     animation: none;
     opacity: 0;
   }
-  .card {
+  .ticket .front,
+  .ticket .back {
+    animation: none;
+  }
+  .game,
+  .game .live::before {
     transition: none;
+    animation: none;
   }
   /* No flip: the back appears under the front, and the front (the fact) never turns away. */
   .ticket {

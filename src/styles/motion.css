@@ -23,6 +23,35 @@
   animation: cue 1.8s cubic-bezier(0.6, 0, 0.2, 1) infinite;
 }
 
+/* Hero buttons rise in as the helmet parks. */
+@keyframes cta-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.js .cta .btn {
+  animation: cta-in 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) 1.25s both;
+}
+.js .cta .btn + .btn {
+  animation-delay: 1.37s;
+}
+
+/* Where a glide link lands: the section glows blue once, then settles. */
+@keyframes arrived {
+  0%,
+  15% {
+    box-shadow: 0 0 0 2px rgba(71, 129, 215, 0.75), 0 0 28px rgba(71, 129, 215, 0.3);
+  }
+  to {
+    box-shadow: 0 0 0 2px rgba(71, 129, 215, 0), 0 0 28px rgba(71, 129, 215, 0);
+  }
+}
+.arrived {
+  border-radius: 10px;
+  animation: arrived 1.4s ease-out;
+}
+
 [data-step] {
   display: inline-block;
 }
@@ -49,10 +78,14 @@
 @media (prefers-reduced-motion: reduce) {
   .js .id,
   .js .project:not([hidden]),
+  .js .cta .btn,
+  .arrived,
   .cue-track::after {
     animation: none;
   }
   .tyre,
+  .btn,
+  .btn-arrow,
   .bar,
   .brand--home {
     transition: none;
