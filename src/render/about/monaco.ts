@@ -59,8 +59,9 @@ const RAW: [number, number][] = [
 
 export const MONACO_POINTS: { x: number; y: number }[] = RAW.map(([x, y]) => ({ x, y }))
 
-/** Named corners in lap order, each on a point of the outline. */
+/** Named corners in lap order, each on a point of the outline. The first is the start/finish line. */
 export const MONACO_CORNERS: { name: string; x: number; y: number }[] = [
+  { name: 'Start/finish', x: 12.4, y: 19.09 },
   { name: 'Sainte Dévote', x: 29.49, y: 4.11 },
   { name: 'Beau Rivage', x: 53.71, y: 19.94 },
   { name: 'Massenet', x: 68.19, y: 25.58 },
@@ -78,13 +79,31 @@ export const MONACO_CORNERS: { name: string; x: number; y: number }[] = [
 
 const OUTLINE = 'M' + MONACO_POINTS.map(p => `${p.x} ${p.y}`).join(' L') + ' Z'
 
-export function monacoSvg(): string {
-  const dots = MONACO_CORNERS.map(c => `<circle class="corner" cx="${c.x}" cy="${c.y}" r="1.3"/>`).join('')
+/** Chequered start/finish line across the track at the first point, turned to the straight. */
+function startLine(): string {
   const s = MONACO_POINTS[0]
+  const a = MONACO_POINTS[MONACO_POINTS.length - 1]
+  const b = MONACO_POINTS[1]
+  const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI
+  // Two rows of squares along the track direction (x), spanning the tarmac's width (y).
+  const sq = 0.55
+  const checks: string[] = []
+  for (let col = 0; col < 2; col++)
+    for (let row = 0; row < 6; row++)
+      checks.push(
+        `<rect class="check${(col + row) % 2 ? ' dark' : ''}" x="${(col - 1) * sq}" y="${(row - 3) * sq}" width="${sq}" height="${sq}"/>`,
+      )
+  return `<g class="corner monaco-start" transform="translate(${s.x} ${s.y}) rotate(${angle.toFixed(1)})"><circle class="ring" r="2.6"/>${checks.join('')}</g>`
+}
+
+export function monacoSvg(): string {
+  const dots = MONACO_CORNERS.slice(1)
+    .map(c => `<circle class="corner" cx="${c.x}" cy="${c.y}" r="1.3"/>`)
+    .join('')
   return `<svg class="monaco" viewBox="0 0 ${MONACO_VIEWBOX.w} ${MONACO_VIEWBOX.h}" role="img" aria-label="Map of the Monaco circuit">
   <path class="monaco-track" d="${OUTLINE}"/>
   <path class="monaco-line" d="${OUTLINE}" pathLength="100"/>
-  <circle class="monaco-start" cx="${s.x}" cy="${s.y}" r="1"/>
+  ${startLine()}
   ${dots}
 </svg>`
 }

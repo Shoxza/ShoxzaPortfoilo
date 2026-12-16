@@ -417,8 +417,20 @@
 .monaco .corner {
   fill: var(--dust);
 }
-.monaco-start {
+.monaco-start .check {
   fill: var(--chalk);
+}
+.monaco-start .check.dark {
+  fill: #121110;
+}
+/* Ring that shows when the start line is the picked "corner". */
+.monaco-start .ring {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 0.5;
+}
+.monaco-start.on .ring {
+  stroke: var(--chalk);
 }
 .monaco .corner.on {
   fill: var(--chalk);
@@ -475,10 +487,11 @@
 .stub-text span {
   font-size: 14px;
 }
+/* Same fixed box for every crest, the crest centred in it, so they line up down the list:
+   wide wordmarks (Red Bull) fill its width, round and tall crests its height. */
 .team-logo {
-  width: auto;
-  height: 34px;
-  max-width: 72px;
+  width: 72px;
+  height: 48px;
   object-fit: contain;
   margin-left: 12px;
 }

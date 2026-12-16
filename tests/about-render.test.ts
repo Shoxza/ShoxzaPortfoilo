@@ -202,10 +202,14 @@ test('carousel captions render as figcaptions, escaped, and only when given', ()
   expect(cap[0].textContent).toBe('Zoomies <3')
 })
 
-test('Monaco has 13 corners from Sainte Dévote to Anthony Noghès', () => {
-  expect(MONACO_CORNERS.length).toBe(13)
-  expect(MONACO_CORNERS[0].name).toBe('Sainte Dévote')
-  expect(MONACO_CORNERS[12].name).toBe('Anthony Noghès')
+test('Monaco starts at the start/finish line, then 13 corners from Sainte Dévote to Anthony Noghès', () => {
+  expect(MONACO_CORNERS.length).toBe(14)
+  expect(MONACO_CORNERS[0].name).toBe('Start/finish')
+  expect(MONACO_CORNERS[1].name).toBe('Sainte Dévote')
+  expect(MONACO_CORNERS[13].name).toBe('Anthony Noghès')
+  // One marker per stop: the chequered line for the start, a dot for each corner.
+  expect(mount().querySelectorAll('#setup svg.monaco .corner')).toHaveLength(14)
+  expect(mount().querySelector('#setup svg.monaco g.corner.monaco-start')).not.toBeNull()
   expect(mount().querySelector('#setup svg.monaco')).not.toBeNull()
   expect(mount().querySelector('#setup p.corner-name[aria-live="polite"]')).not.toBeNull()
 })

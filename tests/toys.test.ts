@@ -158,11 +158,11 @@ describe('Monaco', () => {
   })
 
   test('nearestCorner returns the corner at its own coordinates', () => {
-    for (const i of [0, 5, 12]) {
+    for (const i of [0, 1, 6, 13]) {
       const c = MONACO_CORNERS[i]
       expect(nearestCorner(c.x, c.y)).toBe(c.name)
     }
-    expect(nearestCorner(MONACO_CORNERS[0].x, MONACO_CORNERS[0].y + 1)).toBe('Sainte Dévote')
+    expect(nearestCorner(MONACO_CORNERS[1].x, MONACO_CORNERS[1].y + 1)).toBe('Sainte Dévote')
   })
 
   test('clientToViewBox accounts for a letterboxed (meet) drawing', () => {
@@ -171,7 +171,7 @@ describe('Monaco', () => {
     const vb = { x: 0, y: 8, width: 100, height: 84 }
     const scale = Math.min(325 / 100, 220 / 84)
     const off = (325 - 100 * scale) / 2
-    const fair = MONACO_CORNERS[5]
+    const fair = MONACO_CORNERS[6]
     const p = clientToViewBox(rect, vb, off + fair.x * scale, (fair.y - 8) * scale)
     expect(p.x).toBeCloseTo(fair.x, 5)
     expect(p.y).toBeCloseTo(fair.y, 5)
@@ -184,12 +184,13 @@ describe('Monaco', () => {
     const b = q<HTMLButtonElement>('#setup button.corner-step')
     const name = () => q('#setup .corner-name').textContent
     b.click()
-    expect(name()).toBe('Sainte Dévote')
+    expect(name()).toBe('Start/finish')
     expect(q('#setup svg.monaco').classList.contains('lit')).toBe(true)
+    expect(q('#setup .monaco-start').classList.contains('on')).toBe(true)
     b.click()
-    expect(name()).toBe('Beau Rivage')
-    b.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))
     expect(name()).toBe('Sainte Dévote')
+    b.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))
+    expect(name()).toBe('Start/finish')
     b.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowLeft', bubbles: true }))
     expect(name()).toBe('Anthony Noghès')
     expect([...document.querySelectorAll('#setup .corner.on')].length).toBe(1)
