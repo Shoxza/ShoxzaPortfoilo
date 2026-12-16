@@ -20,20 +20,28 @@ function setup(a: About): string {
 /** The F1 logo is wide, so its icon gets a frame cropped to it instead of the 28 x 28 square. */
 const F1_VIEWBOX = '0.5 10.25 27 7.5'
 
+type League = About['tickets'][number]['league']
+
+/** League logos for the stub's end (public/sports/, transparent WebP). A league without one gets its icon below. */
+const leagueLogo: Partial<Record<League, { src: string; width: number; height: number }>> = {
+  NBA: { src: '/sports/nba.webp', width: 54, height: 132 },
+  Hockey: { src: '/sports/hockey-norway.webp', width: 132, height: 132 },
+  MLB: { src: '/sports/mlb.webp', width: 180, height: 97 },
+}
+
 /** Small line icons for the stub, drawn in the stub's text colour (currentColor). */
-const sportIcon: Record<About['tickets'][number]['league'], string> = {
+const sportIcon: Partial<Record<League, string>> = {
   // The F1 logo (traced, without the TM), filled in the text colour.
   F1: '<path fill="currentColor" d="M9.35 10.75L22.4 10.81L19.89 13.23L9.32 13.26L8.08 13.89L4.54 17.25L1 17.25L6.57 11.75L7.69 11.11L9.32 10.78ZM23 10.75L27 10.78L20.55 17.22L16.62 17.25L22.97 10.78ZM10.11 13.56L19.49 13.62L17.25 15.83L10.56 15.83L9.78 16.16L8.63 17.25L5.36 17.25L8.51 14.11L9.17 13.74L10.08 13.59Z"/>',
   // Football (soccer ball).
   Football:
     '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="14" cy="14" r="10"/><path d="M14 9.5l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor"/><path stroke-width="1.6" d="M14 9.5V4.5M18.3 12.6l4.6-1.6M16.7 17.6l2.9 4M11.3 17.6l-2.9 4M9.7 12.6l-4.6-1.6"/></g>',
-  // Puck and stick.
-  Hockey:
-    '<path d="M7 3l9 17h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="7" cy="21" rx="4.5" ry="2" fill="currentColor"/>',
-  // Basketball with its seams.
-  NBA: '<g fill="none" stroke="currentColor" stroke-width="2"><circle cx="14" cy="14" r="10"/><path d="M4 14h20M14 4v20M7 6.5c3.5 4 3.5 11 0 15M21 6.5c-3.5 4-3.5 11 0 15"/></g>',
-  // Baseball with two stitched seams.
-  MLB: '<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="14" cy="14" r="10"/><path d="M8.5 5.8c2.6 4.6 2.6 11.8 0 16.4M19.5 5.8c-2.6 4.6-2.6 11.8 0 16.4"/><path stroke-width="1.5" d="M8.7 9.5h2.4M9.6 13h2.4M9.6 16h2.4M8.7 19.5h2.4M16.9 9.5h2.4M16 13h2.4M16 16h2.4M16.9 19.5h2.4"/></g>',
+}
+
+function stubEnd(league: League): string {
+  const logo = leagueLogo[league]
+  if (logo) return `<img class="sport sport-logo" src="${esc(logo.src)}" alt="" width="${logo.width}" height="${logo.height}" loading="lazy" decoding="async">`
+  return `<svg class="sport${league === 'F1' ? ' sport--wide' : ''}" viewBox="${league === 'F1' ? F1_VIEWBOX : '0 0 28 28'}" aria-hidden="true" focusable="false">${sportIcon[league] ?? ''}</svg>`
 }
 
 function tickets(a: About): string {
@@ -44,7 +52,7 @@ function tickets(a: About): string {
         t.logo
           ? `<img class="team-logo" src="${esc(t.logo.src)}" alt="" width="${t.logo.width}" height="${t.logo.height}" loading="lazy" decoding="async">`
           : ''
-      }<span class="stub-end"><svg class="sport${t.league === 'F1' ? ' sport--wide' : ''}" viewBox="${t.league === 'F1' ? F1_VIEWBOX : '0 0 28 28'}" aria-hidden="true" focusable="false">${sportIcon[t.league]}</svg></span></span>
+      }<span class="stub-end">${stubEnd(t.league)}</span></span>
         <span class="back">${esc(t.league)}</span>
       </button></li>`,
     )

@@ -500,6 +500,13 @@
   width: 46px;
   height: 13px;
 }
+/* League logos: as big as the stub's end allows, whatever their shape. */
+.sport-logo {
+  width: auto;
+  height: auto;
+  max-width: 48px;
+  max-height: 44px;
+}
 .ticket .back {
   /* Text sits on the solid first colour; the second colour is an edge band. */
   background: var(--c1);

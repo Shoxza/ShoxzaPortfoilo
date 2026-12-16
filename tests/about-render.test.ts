@@ -144,7 +144,11 @@ test('stubs: "Teams I follow", logo (decorative, before the tear line) and a spo
   // The team name is right beside it as text, so the logo itself is decorative.
   expect(logos.every(i => i.getAttribute('alt') === '' && i.getAttribute('width') && i.getAttribute('height'))).toBe(true)
   for (const logo of logos) expect(logo.nextElementSibling?.classList.contains('stub-end')).toBe(true)
-  expect(doc.querySelectorAll('#tickets .stub-end svg.sport[aria-hidden="true"]').length).toBe(about.tickets.length)
+  // Each stub ends in its league: a logo (decorative, the back names the league) or an icon.
+  const ends = [...doc.querySelectorAll('#tickets .stub-end > .sport')]
+  expect(ends).toHaveLength(about.tickets.length)
+  for (const e of ends) expect(e.tagName === 'IMG' ? e.getAttribute('alt') === '' : e.getAttribute('aria-hidden') === 'true').toBe(true)
+  expect(doc.querySelector('#tickets img.sport-logo[src="/sports/nba.webp"]')).not.toBeNull()
 })
 
 test('a football team can be added, logo optional', () => {

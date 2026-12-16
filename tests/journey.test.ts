@@ -91,7 +91,8 @@ test('the tip is hidden until a stop is hovered, then shows that stop\'s turn, n
   expect(tip().hidden).toBe(true)
   btn('vestnes').dispatchEvent(new MouseEvent('mouseenter'))
   expect(tip().hidden).toBe(false)
-  expect(tipText()).toBe('T2 Vestnes 2009 Moved to Norway')
+  const v = about.stops.find(s => s.id === 'vestnes')!
+  expect(tipText()).toBe(`T2 ${v.name} ${v.year} ${v.line}`)
   expect(tip().style.left).toBe(btn('vestnes').style.left)
   btn('vestnes').dispatchEvent(new MouseEvent('mouseleave'))
   expect(tip().hidden).toBe(true)
