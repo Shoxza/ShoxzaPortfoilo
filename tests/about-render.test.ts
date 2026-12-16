@@ -18,7 +18,7 @@ test("greeting \"Hi, I'm Ben\" with the journey intro and the portrait (none whe
   const doc = mount()
   expect(text(doc.querySelector('#about h1'))).toBe("Hi, I'm Ben")
   expect(text(doc.querySelector('#about .intro'))).toBe(about.intro)
-  expect(text(doc.querySelector('#about .intro'))).toContain('lap of Spa-Francorchamps')
+  expect(text(doc.querySelector('#about .intro'))).toBe(about.intro)
   const img = doc.querySelector<HTMLImageElement>('.about-head img.portrait')!
   expect([img.getAttribute('src'), img.getAttribute('width'), img.getAttribute('height')]).toEqual(['/about/ben.webp', '440', '440'])
   expect(img.getAttribute('alt')).toContain('Ben')
@@ -109,7 +109,7 @@ test('every stop and every toy control is a native button', () => {
   const doc = mount()
   expect(doc.querySelectorAll('button.stop-btn').length).toBe(12)
   expect(doc.querySelectorAll('button.ticket').length).toBe(about.tickets.length)
-  for (const sel of ['button.draw', 'button.locate', '#piper button.prev', '#piper button.next']) expect(doc.querySelector(sel)).not.toBeNull()
+  for (const sel of ['button.locate', '#piper button.prev', '#piper button.next']) expect(doc.querySelector(sel)).not.toBeNull()
   for (const b of doc.querySelectorAll('#about button')) expect((b as HTMLButtonElement).type).toBe('button')
 })
 
@@ -208,7 +208,7 @@ test('Monaco has 13 corners from Sainte Dévote to Anthony Noghès', () => {
 
 test('toy live regions exist for screen readers', () => {
   const doc = mount()
-  for (const sel of ['#games .pick-out', '#distance .distance-out'])
+  for (const sel of ['#distance .distance-out'])
     expect(doc.querySelector(sel)?.getAttribute('aria-live')).toBe('polite')
 })
 

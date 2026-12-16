@@ -6,7 +6,7 @@ export const site: Site = {
   profile: {
     handle: 'Shoxza',
     number: 26,
-    tagline: 'Ben Hughes-Tretnes - Web Developer portfolio',
+    tagline: 'Web developer studying at NTNU Gjøvik',
     location: 'NTNU Gjøvik, Norway',
     email: 'benjaminhughes19@hotmail.com',
     linkedin: 'https://www.linkedin.com/in/ben-hughes-tretnes-163a77387/',
@@ -21,14 +21,13 @@ export const site: Site = {
       year: 2026,
       stack: ['TypeScript', 'Node', 'Svelte'],
       description:
-        'A personal race engineer for F1 26, Assetto Corsa Competizione and LeMans Ultimate. It reads live telemetry, makes radio calls and coaches you between runs.',
+        'A personal race engineer for F1 26, Assetto Corsa Competizione and Le Mans Ultimate. It reads live telemetry, makes radio calls and coaches you between runs.',
       features: [
         'Radio calls for fuel, gaps, tyres and pit window',
         'Lap recording with trace comparison',
-        'Streamdeck Hotkeys for quick access',
+        'Stream Deck hotkeys for quick access',
         'Live timing dashboard for a second screen',
       ],
-      radio: 'Engineer that talks back during the race: fuel, gaps, pit window. Helping with the hard strategy decisions.',
       links: [],
       // Screenshots taken 2026-11-18. The Live screen shows the dashboard's demo race (?demo).
       visual: {
@@ -70,7 +69,6 @@ export const site: Site = {
         "Hides F1 content on YouTube and Instagram until you've watched the race",
         'Works in Firefox and Chrome/Edge from one TypeScript codebase',
       ],
-      radio: "Don't check your phone. Results are hidden until you've watched it.",
       links: [],
       // Screenshots taken 2026-11-18.
       visual: {
@@ -117,7 +115,6 @@ export const site: Site = {
         "Professors' publications and how each one works with the lab",
       ],
       role: 'Full-stack, team project',
-      radio: "Copy. News, kit, events and who's publishing what. All in one place, nobody chasing it by email.",
       links: [],
       // Add more screenshots to this list to get a carousel. Each one can also have
       // caption: '...' and href: 'https://...' (clicking the picture opens the link).
@@ -189,7 +186,6 @@ export const site: Site = {
         'Comments, JWT login and admin pages',
       ],
       role: 'Full-stack, team project',
-      radio: "Dice are rolled on the server. Nobody's cheating on this table.",
       links: [],
       visual: null,
       
@@ -207,7 +203,6 @@ export const site: Site = {
         'Team page showing the members',
       ],
       role: 'HTML Website, team project',
-      radio: "Car Passed the Shell Eco Marathon Check in the first year",
       links: ['https://www.gjoviktech.no'],
       visual: {
         kind: 'images',
@@ -217,7 +212,7 @@ export const site: Site = {
             alt: 'GTR racing homepage with the 2026 car',
             width: 1200,
             height: 576,
-            caption: 'GTR Homepage with the Aeroswan One Built for Shell Eco-marathon 2026 in Poland',
+            caption: 'GTR homepage with the Aeroswan One, built for Shell Eco-marathon 2026 in Poland',
           },
         ]
       },
@@ -231,11 +226,10 @@ export const site: Site = {
       description: 'Darling Student Association | Darling Linjeforening',
       features: [
         'Website for Design students at NTNU Gjøvik',
-        'Marketing the Association with the website',
-        'Giving Students and Businesses information about darlings events and services',
+        'Marketing the association with the website',
+        "Giving students and businesses information about Darling's events and services",
       ],
       role: 'React Website, Team lead',
-      radio: "New Look!",
       links: ['https://www.darlinglinjeforening.no'],
       visual: {
         kind: 'images',
@@ -245,7 +239,7 @@ export const site: Site = {
             alt: 'Darling Student Association Homepage',
             width: 1200,
             height: 574,
-            caption: 'Darlings Homepage',
+            caption: "Darling's homepage",
           },
         ]
       },

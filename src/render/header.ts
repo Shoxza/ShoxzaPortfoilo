@@ -8,7 +8,7 @@ export function renderNav(page: Page): string {
   const base = page === 'home' ? '' : '/'
   const links: [string, string][] = [
     ['Work', `${base}#work`],
-    ['Voluntary', `${base}#voluntary`],
+    ['Volunteering', `${base}#voluntary`],
     ['About', '/about'],
     ['Contact', `${base}#contact`],
   ]

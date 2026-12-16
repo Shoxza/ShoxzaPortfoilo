@@ -32,8 +32,8 @@ function seasonRange(seasons: number[]): { short: string; spoken: string } {
   const first = Math.min(...seasons)
   const last = Math.max(...seasons)
   return first === last
-    ? { short: `${first}`, spoken: `Season 20${first}` }
-    : { short: `${first}–${last}`, spoken: `Seasons 20${first} to 20${last}` }
+    ? { short: `${first}`, spoken: `20${first}` }
+    : { short: `${first}–${last}`, spoken: `20${first} to 20${last}` }
 }
 
 function renderCrewRole(c: CrewRole): string {
@@ -71,7 +71,7 @@ export function renderTower(site: Site): string {
     <ul class="legend" aria-label="Tyre colours">${legend}</ul>
   </section>
   <section id="voluntary" class="tower-part" aria-labelledby="voluntary-h">
-    <div class="lbl"><h2 id="voluntary-h">Voluntary work</h2><span aria-hidden="true">Seasons</span></div>
+    <div class="lbl"><h2 id="voluntary-h">Volunteering</h2><span aria-hidden="true">Years</span></div>
     <ul class="crew">${crew}</ul>
   </section>
 </div>`

@@ -418,6 +418,7 @@ main,
   padding: 14px 0 14px 20px;
 }
 .crew-role .logo {
+  justify-self: center;
   height: 30px;
   width: auto;
   max-width: 64px;
@@ -516,7 +517,7 @@ main,
   margin-top: 8px;
   font-size: 18px;
   line-height: 1.45;
-  color: var(--dust);
+  color: var(--sand);
   max-width: 56ch;
 }
 
@@ -527,24 +528,6 @@ main,
   margin-top: 12px;
   font-size: 14px;
   color: var(--dust);
-}
-
-.radio {
-  background: var(--pit);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font-size: 15px;
-  line-height: 1.45;
-}
-.radio figcaption {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--blue-text);
-  text-shadow: var(--glow-sm);
-  margin-bottom: 4px;
-}
-.radio q {
-  quotes: '“' '”';
 }
 
 .visual {

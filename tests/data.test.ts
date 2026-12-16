@@ -27,13 +27,11 @@ test('launchCheck lists every pending input and nothing else', () => {
   s.profile.email = PENDING
   s.profile.linkedin = PENDING
   s.profile.discordId = PENDING
-  s.projects[3].radio = PENDING
   s.projects[3].features = []
   expect(launchCheck(s)).toEqual([
     'profile.email',
     'profile.linkedin',
     'profile.discordId',
-    'poker-dice.radio',
     'poker-dice.features',
   ])
 })
@@ -44,7 +42,6 @@ test('launchCheck is empty when everything is filled in', () => {
   s.profile.linkedin = 'https://linkedin.com/in/x'
   s.profile.discordId = '1'
   s.projects.forEach(p => {
-    p.radio = 'x'
     if (!p.features.length) p.features = ['x']
   })
   expect(launchCheck(s)).toEqual([])

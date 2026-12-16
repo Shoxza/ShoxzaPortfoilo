@@ -7,6 +7,8 @@
   --ticker: #161513;
   --chalk: #ece8e1;
   --dust: #9a958c;
+  /* Body text that should read softer than --chalk: 8.9:1 on --kerb (--dust is 5.2:1). */
+  --sand: #c9c4bb;
   --blue: #4781d7;
   /* Small blue text: --blue is 4.0–4.3:1 on the panels, this is 5.5:1+. */
   --blue-text: #6b9be3;

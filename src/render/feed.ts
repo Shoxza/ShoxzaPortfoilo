@@ -1,4 +1,4 @@
-import { PENDING, type Link, type Project, type Visual } from '../data/types'
+import { type Link, type Project, type Visual } from '../data/types'
 import { renderCarousel } from './carousel'
 import { esc } from './escape'
 import { kindLabel, projectYear } from './tower'
@@ -40,10 +40,6 @@ function renderProject(p: Project): string {
   const band = [kindLabel[p.kind], p.stack.join(', '), projectYear(p.year).short, ...(p.role ? [p.role] : [])]
     .map((b, i) => `<span${i === 2 ? ' data-step' : ''}>${esc(b)}</span>`)
     .join('')
-  const radio =
-    p.radio && p.radio !== PENDING
-      ? `<figure class="radio"><figcaption>Team radio</figcaption><blockquote><q>${esc(p.radio)}</q></blockquote></figure>`
-      : ''
   const features = p.features.length
     ? `<ul class="features">${p.features.map(f => `<li>${esc(f)}</li>`).join('')}</ul>`
     : ''
@@ -56,7 +52,7 @@ function renderProject(p: Project): string {
     <p class="desc">${esc(p.description)}</p>
     <p class="band">${band}</p>
   </header>
-  ${radio}${renderVisual(p.visual, p.name, main)}${features}${links}
+  ${renderVisual(p.visual, p.name, main)}${features}${links}
 </article>`
 }
 

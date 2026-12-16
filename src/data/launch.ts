@@ -7,7 +7,6 @@ export function launchCheck(site: Site): string[] {
     if (value === PENDING) missing.push(`profile.${key}`)
   }
   for (const p of site.projects) {
-    if (p.radio === PENDING) missing.push(`${p.slug}.radio`)
     if (p.features.length === 0) missing.push(`${p.slug}.features`)
   }
   return missing

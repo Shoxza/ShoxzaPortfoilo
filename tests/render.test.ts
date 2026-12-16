@@ -44,14 +44,6 @@ test('RaceAssistant and Anti F1 Spoiler show screenshot carousels; Poker Dice ha
   expect(doc.querySelector('#p-poker-dice .visual')).toBeNull()
 })
 
-test('radio box is omitted when radio === PENDING; shown with the exact text otherwise', () => {
-  const s = clone()
-  s.projects[3].radio = PENDING
-  const doc = mount(s)
-  expect(doc.querySelector('#p-poker-dice .radio')).toBeNull()
-  expect(text(doc.querySelector('#p-anti-f1-spoiler .radio q'))).toBe(site.projects[1].radio)
-})
-
 test('links section is omitted when links is empty, shown when present', () => {
   const s = clone()
   s.projects[0].links = []
@@ -72,15 +64,15 @@ test('features list shows each feature, and is omitted when empty', () => {
 
 test('voluntary work rows show each season range as one tab: GTR 25–27, Darling 26–27, NTNU 26 and 24–26', () => {
   const doc = mount()
-  expect(text(doc.querySelector('#voluntary h2'))).toBe('Voluntary work')
+  expect(text(doc.querySelector('#voluntary h2'))).toBe('Volunteering')
   const roles = [...doc.querySelectorAll('#voluntary ul.crew > li.crew-role')]
   expect(roles.map(r => text(r.querySelector('.org')))).toEqual(['Gjøvik Technology Racing', 'Darling', 'NTNU', 'NTNU'])
   expect(roles.map(r => text(r.querySelector('.seasons [aria-hidden="true"]')))).toEqual(['25–27', '26–27', '26', '24–26'])
   expect(roles.map(r => text(r.querySelector('.seasons .visually-hidden')))).toEqual([
-    'Seasons 2025 to 2027',
-    'Seasons 2026 to 2027',
-    'Season 2026',
-    'Seasons 2024 to 2026',
+    '2025 to 2027',
+    '2026 to 2027',
+    '2026',
+    '2024 to 2026',
   ])
   expect(roles[0].querySelector('img')?.getAttribute('src')).toBe('/sponsors/gtr.webp')
 })
@@ -90,7 +82,7 @@ test('a single season shows just that year', () => {
   s.crew[1].seasons = [27]
   const role = mount(s).querySelectorAll('#voluntary li.crew-role')[1]
   expect(text(role.querySelector('.seasons [aria-hidden="true"]'))).toBe('27')
-  expect(text(role.querySelector('.seasons .visually-hidden'))).toBe('Season 2027')
+  expect(text(role.querySelector('.seasons .visually-hidden'))).toBe('2027')
 })
 
 test('contact omits email/LinkedIn while PENDING and always shows GitHub', () => {
@@ -154,11 +146,11 @@ test('hero buttons: See projects glides down to #work, About me goes to /about',
   ])
 })
 
-test('nav has exactly Work → #work, Voluntary → #voluntary, About → /about, Contact → #contact', () => {
+test('nav has exactly Work → #work, Volunteering → #voluntary, About → /about, Contact → #contact', () => {
   const nav = [...mount().querySelectorAll('header nav a')]
   expect(nav.map(a => [text(a), a.getAttribute('href')])).toEqual([
     ['Work', '#work'],
-    ['Voluntary', '#voluntary'],
+    ['Volunteering', '#voluntary'],
     ['About', '/about'],
     ['Contact', '#contact'],
   ])

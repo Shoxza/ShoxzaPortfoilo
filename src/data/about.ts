@@ -26,17 +26,16 @@ export interface Ticket {
   logo?: { src: string; width: number; height: number }
 }
 
-/** A game on the "Games I'm playing" card. */
+/** A game on the "Games I'm playing" list. */
 export interface Game {
   name: string
-  /** Shown under the name; also picks the tile's colour (see GENRE_COLORS in render/about/toys.ts). */
+  /** Shown under the name. */
   genre: string
   /**
-   * How Discord names it, if that differs from `name`. Matched loosely (case, spaces and
-   * punctuation ignored, and Discord's name only has to start with it), so 'Football Manager'
-   * also matches 'Football Manager 2027'.
+   * Optional picture: a file in public/games/ (WebP, square works best; it is cropped to a
+   * square). Without one, the row shows the game's initials instead.
    */
-  discord?: string
+  image?: string
 }
 
 /** A photo (portrait, Piper's carousel): src, alt, pixel size, optional caption and link. */
@@ -65,7 +64,7 @@ export interface About {
 export const about: About = {
   greeting: "Hi, I'm Ben",
   intro:
-    'This is my journey so far, as a lap of Spa-Francorchamps. Every turn is a stop, from where it started to what is next.',
+    "Here's how I got here, laid out as a lap of Spa. Each corner is a stop along the way.",
   photo: { src: '/about/ben.webp', alt: 'Ben in an NTNU hoodie with the Darling logo on the sleeve', width: 440, height: 440 },
   name: 'Ben Hughes-Tretnes',
   born: '2003-02-19',
@@ -134,16 +133,16 @@ export const about: About = {
     //   logo: { src: '/sports/team.webp', width: 96, height: 96 },
     // },
   ],
-  // Games I'm playing at the moment. The one I'm in right now lights up, live from Discord.
+  // Games I'm playing at the moment. Pictures live in public/games/ (square WebP, 144 x 144).
   games: [
-    { name: 'League of Legends', genre: 'MOBA' },
-    { name: 'Counter-Strike 2', genre: 'FPS' },
-    { name: 'Barotrauma', genre: 'Co-op survival' },
-    { name: 'Football Manager 27', genre: 'Management', discord: 'Football Manager' },
-    { name: 'Beat Saber', genre: 'VR rhythm' },
-    { name: 'F1 26', genre: 'Sim racing', discord: 'F1' },
-    { name: 'Assetto Corsa Competizione', genre: 'Sim racing' },
-    { name: 'Le Mans Ultimate', genre: 'Sim racing' },
+    { name: 'League of Legends', genre: 'MOBA', image: '/games/league-of-legends.webp' },
+    { name: 'Counter-Strike 2', genre: 'FPS', image: '/games/counter-strike-2.webp' },
+    { name: 'Barotrauma', genre: 'Co-op survival', image: '/games/barotrauma.webp' },
+    { name: 'Football Manager 27', genre: 'Management', image: '/games/football-manager.webp' },
+    { name: 'Beat Saber', genre: 'VR rhythm', image: '/games/beat-saber.webp' },
+    { name: 'F1 26', genre: 'Sim racing', image: '/games/f1-26.svg' },
+    { name: 'Assetto Corsa Competizione', genre: 'Sim racing', image: '/games/assetto-corsa-competizione.webp' },
+    { name: 'Le Mans Ultimate', genre: 'Sim racing', image: '/games/le-mans-ultimate.webp' },
   ],
   // Piper's photos, in carousel order. WebP.
   pet: {
@@ -177,7 +176,7 @@ export const about: About = {
         alt: 'Piper on her back on the sofa, up close, with a paw in the frame',
         width: 480,
         height: 637,
-        caption: 'Probably the coolest picture i have ever taken',
+        caption: 'Probably the coolest picture I have ever taken',
       },
     ],
   },

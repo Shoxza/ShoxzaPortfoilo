@@ -1,3 +1,4 @@
+import { inject } from '@vercel/analytics'
 import { initBar } from '../bar'
 import { ageOn } from '../../render/about/age'
 import { about } from '../../data/about'
@@ -6,7 +7,10 @@ import { startTicker } from '../ticker/start'
 import { initCarousel } from '../carousel'
 import { initJourney } from './journey'
 import { initWorldMap } from './worldmap'
-import { initDistance, initGames, initMonaco, initTickets } from './toys'
+import { initDistance, initMonaco, initTickets } from './toys'
+
+// Visit counts in the Vercel dashboard: no cookies, no stored IPs.
+inject()
 
 function start() {
   initBar(window, document.querySelector<HTMLElement>('[data-bar]'))
@@ -14,7 +18,6 @@ function start() {
   initJourney(document, { reduced })
   initMonaco(document)
   initTickets(document)
-  initGames(document, { reduced })
   initCarousel(document, { reduced })
   initWorldMap(document)
   initDistance(document, about.gjovik, 'geolocation' in navigator ? navigator.geolocation : undefined)

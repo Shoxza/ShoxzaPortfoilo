@@ -1,9 +1,13 @@
+import { inject } from '@vercel/analytics'
 import { initBar } from './bar'
 import { initCarousel } from './carousel'
 import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
 import { initSelection } from './selection'
 import { startTicker } from './ticker/start'
+
+// Visit counts in the Vercel dashboard: no cookies, no stored IPs.
+inject()
 
 function start() {
   initBar(window, document.querySelector<HTMLElement>('[data-bar]'))

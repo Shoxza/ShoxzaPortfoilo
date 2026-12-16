@@ -4,13 +4,18 @@ import { renderAboutPage } from '../src/render/about/page'
 import { MONACO_CORNERS, MONACO_POINTS, MONACO_VIEWBOX, monacoSvg } from '../src/render/about/monaco'
 import { DENIED_MESSAGE, distanceMessage, haversineKm } from '../src/client/about/distance'
 import { readFileSync } from 'node:fs'
-import { clientToViewBox, initDistance, hopDelays, initGames, isPlaying, initMonaco, initTickets, nearestCorner } from '../src/client/about/toys'
+import { clientToViewBox, initDistance, initMonaco, initTickets, nearestCorner } from '../src/client/about/toys'
 import { arcPath, bearing, bearingLabel, clampView, gapLabel, initWorldMap, labelSides, plotOnMap, zoomView } from '../src/client/about/worldmap'
 import { fitView, project } from '../src/render/about/project'
+import { initials } from '../src/render/about/toys'
 
 const GJOVIK = about.gjovik
 const mount = () => {
   document.body.innerHTML = renderAboutPage(about, site, '')
+}
+const mountWith = (a: typeof about) => {
+  document.body.innerHTML = renderAboutPage(a, site, '')
+  return document
 }
 const q = <T extends HTMLElement = HTMLElement>(sel: string) => document.querySelector<T>(sel)!
 
@@ -116,80 +121,28 @@ describe('tickets', () => {
 })
 
 describe('games I\'m playing', () => {
-  const tiles = () => [...document.querySelectorAll<HTMLElement>('#games li.game')]
-  const presence = (game: string | null) =>
-    document.dispatchEvent(new CustomEvent('presence', { detail: { status: 'online', spotify: null, game } }))
+  const rows = () => [...document.querySelectorAll<HTMLElement>('#games li.game')]
 
-  test('one tile per game, with its name and genre', () => {
+  test('one row per game, with its name and genre', () => {
     mount()
-    expect(tiles().map(t => [t.querySelector('strong')?.textContent, t.querySelector('.genre')?.textContent])).toEqual(
+    expect(rows().map(r => [r.querySelector('strong')?.textContent, r.querySelector('.genre')?.textContent])).toEqual(
       about.games.map(g => [g.name, g.genre]),
     )
   })
 
-  test('Discord presence lights up the matching tile, loosely matched, and clears it after', () => {
-    mount()
-    initGames(document, { reduced: true })
-    const live = () => tiles().filter(t => t.hasAttribute('data-live')).map(t => t.querySelector('strong')?.textContent)
-    presence('Counter Strike 2')
-    expect(live()).toEqual(['Counter-Strike 2'])
-    expect(tiles()[1].querySelector<HTMLElement>('.live')!.hidden).toBe(false)
-    presence('Football Manager 2027')
-    expect(live()).toEqual(['Football Manager 27'])
-    presence(null)
-    expect(live()).toEqual([])
+  test('a game with a picture shows it; one without shows its initials', () => {
+    const doc = mountWith({ ...about, games: [{ name: 'Beat Saber', genre: 'VR rhythm', image: '/games/beat-saber.webp' }, { name: 'Counter-Strike 2', genre: 'FPS' }] })
+    const [withPic, without] = [...doc.querySelectorAll('#games li.game')]
+    expect(withPic.querySelector('img.game-pic')?.getAttribute('src')).toBe('/games/beat-saber.webp')
+    expect(without.querySelector('img')).toBeNull()
+    expect(without.querySelector('.game-pic--none')?.textContent).toBe('CS')
   })
 
-  test('isPlaying ignores case and punctuation and lets Discord\'s name run longer', () => {
-    expect(isPlaying('BEAT SABER', 'Beat Saber')).toBe(true)
-    expect(isPlaying('F1® 26', 'F1')).toBe(true)
-    expect(isPlaying('Barotrauma', 'League of Legends')).toBe(false)
-    expect(isPlaying(null, 'Barotrauma')).toBe(false)
-    expect(isPlaying('Anything', '')).toBe(false)
-  })
-
-  test('reduced: Pick one for me lands straight away and never picks the same game twice running', () => {
-    mount()
-    let r = 0
-    initGames(document, { reduced: true, random: () => r })
-    const btn = q<HTMLButtonElement>('#games button.pick')
-    btn.click()
-    expect(q('#games .pick-out').textContent).toBe(`Tonight: ${about.games[0].name}`)
-    expect(tiles()[0].hasAttribute('data-picked')).toBe(true)
-    btn.click()
-    expect(q('#games .pick-out').textContent).not.toBe(`Tonight: ${about.games[0].name}`)
-    expect(tiles().filter(t => t.hasAttribute('data-picked'))).toHaveLength(1)
-    r = 0.999
-    btn.click()
-    expect(q('#games .pick-out').textContent).toBe(`Tonight: ${about.games[about.games.length - 1].name}`)
-  })
-
-  test('animated: the roulette hops over the tiles, ignores clicks meanwhile, and lands on the pick', () => {
-    vi.useFakeTimers()
-    try {
-      mount()
-      initGames(document, { reduced: false, random: () => 0.5 })
-      const btn = q<HTMLButtonElement>('#games button.pick')
-      btn.click()
-      expect(btn.getAttribute('aria-disabled')).toBe('true')
-      vi.advanceTimersByTime(300)
-      expect(tiles().some(t => t.hasAttribute('data-hop'))).toBe(true)
-      btn.click() // ignored while spinning
-      vi.advanceTimersByTime(10_000)
-      const picked = tiles().filter(t => t.hasAttribute('data-picked'))
-      expect(picked).toHaveLength(1)
-      expect(tiles().some(t => t.hasAttribute('data-hop'))).toBe(false)
-      expect(q('#games .pick-out').textContent).toBe(`Tonight: ${picked[0].querySelector('strong')?.textContent}`)
-      expect(btn.getAttribute('aria-disabled')).toBe('false')
-    } finally {
-      vi.useRealTimers()
-    }
-  })
-
-  test('hopDelays slow down towards the end', () => {
-    const d = hopDelays(10)
-    expect(d[0]).toBeLessThan(d[9])
-    for (let i = 1; i < d.length; i++) expect(d[i]).toBeGreaterThanOrEqual(d[i - 1])
+  test('initials take the first letters of the first two capitalised words', () => {
+    expect(initials('League of Legends')).toBe('LL')
+    expect(initials('Barotrauma')).toBe('B')
+    expect(initials('F1 26')).toBe('F')
+    expect(initials('Le Mans Ultimate')).toBe('LM')
   })
 })
 

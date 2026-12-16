@@ -35,7 +35,6 @@ export interface Project {
   description: string
   features: string[]
   role?: string
-  radio: string
   links: Link[]
   visual: Visual
 }

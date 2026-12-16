@@ -55,32 +55,24 @@ function tickets(a: About): string {
 </section>`
 }
 
-/** Tile colours by genre, from the site's tyre palette. Any other genre gets a neutral grey. */
-export const GENRE_COLORS: Record<string, string> = {
-  'sim racing': 'var(--blue)',
-  moba: 'var(--supersoft)',
-  fps: 'var(--soft)',
-  'co-op survival': 'var(--medium)',
-  'vr rhythm': '#5bc27a',
-  management: 'var(--hard)',
+/** "Counter-Strike 2" → "CS", "League of Legends" → "LL": the stand-in when a game has no picture yet. */
+export function initials(name: string): string {
+  const words = name.split(/[\s-]+/).filter(w => /^[A-Z]/.test(w))
+  return words.slice(0, 2).map(w => w[0].toUpperCase()).join('')
 }
 
 function games(a: About): string {
-  const tiles = a.games
-    .map(
-      g => `<li class="game" data-match="${esc(g.discord ?? g.name)}" style="--g:${GENRE_COLORS[g.genre.toLowerCase()] ?? 'var(--dust)'}">
-        <strong>${esc(g.name)}</strong><span class="meta"><span class="genre">${esc(g.genre)}</span><span class="live" hidden>Live</span></span>
-      </li>`,
-    )
+  const rows = a.games
+    .map(g => {
+      const pic = g.image
+        ? `<img class="game-pic" src="${esc(g.image)}" alt="" width="48" height="48" loading="lazy" decoding="async">`
+        : `<span class="game-pic game-pic--none" aria-hidden="true">${esc(initials(g.name))}</span>`
+      return `<li class="game">${pic}<span class="game-text"><strong>${esc(g.name)}</strong><span class="genre">${esc(g.genre)}</span></span></li>`
+    })
     .join('')
   return `<section id="games" class="toy" aria-labelledby="games-h">
   <h2 id="games-h">Games I'm playing</h2>
-  <p class="note">The one I'm in right now lights up, live from Discord.</p>
-  <ul class="games">${tiles}</ul>
-  <div class="pick-row">
-    <button class="draw pick" type="button">Pick one for me</button>
-    <p class="pick-out" aria-live="polite"></p>
-  </div>
+  <ul class="games">${rows}</ul>
 </section>`
 }
 

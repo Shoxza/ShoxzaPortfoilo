@@ -10,7 +10,7 @@ const links = (html: string) => {
 test('about nav links back to main-page sections and marks About current', () => {
   expect(links(renderNav('about'))).toEqual([
     ['Work', '/#work'],
-    ['Voluntary', '/#voluntary'],
+    ['Volunteering', '/#voluntary'],
     ['About', '/about'],
     ['Contact', '/#contact'],
   ])
