@@ -73,13 +73,13 @@ export const about: About = {
   born: '2003-02-19',
   // The lap of Spa, in order. A turn with `corner` sits on that corner; the rest are spaced between.
   stops: [
-    { id: 'ni', name: 'Ireland', line: 'Where i am from', year: '', status: 'driven', corner: 'La Source' },
-    { id: 'vestnes', name: 'Vestnes', line: 'When i first moved to Norway', year: '2009', status: 'driven' },
+    { id: 'ni', name: 'Ireland', line: 'Where I am from', year: '', status: 'driven', corner: 'La Source' },
+    { id: 'vestnes', name: 'Vestnes', line: 'When I first moved to Norway', year: '2009', status: 'driven' },
     { id: 'apprentice', name: 'IT apprenticeship', line: 'Apprentice and trade certificate at Romsdal VGS.', year: '2021–23', status: 'driven', corner: 'Eau Rouge' },
     { id: 'ntnu', name: 'NTNU Gjøvik', line: 'Bachelor in web development', year: '2024–27', status: 'driven', corner: 'Les Combes' },
     { id: 'gtr', name: 'Gjøvik Technology Racing', line: 'Web developer.', year: '2025–', status: 'driven' },
     { id: 'berlin', name: 'Berlin', line: 'Study visit with my class', year: '2025', status: 'driven' },
-    { id: 'darling', name: 'Darling', line: 'Web Commite leader', year: '2026–27', status: 'driven' },
+    { id: 'darling', name: 'Darling', line: 'Web committee leader', year: '2026–27', status: 'driven' },
     { id: 'award', name: 'Marketer of the Year', line: 'Gjøvik Technology Racing.', year: '2026', status: 'driven', award: true },
     { id: 'assistant', name: 'NTNU', line: 'Student assistant in web coding and interactive design.', year: '2026', status: 'driven' },
     { id: 'dyplink', name: 'Dyplink AS', line: 'Full-stack internship with a project from planning to MVP', year: 'Aug–Sep 2026', status: 'driven' },

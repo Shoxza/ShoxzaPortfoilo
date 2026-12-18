@@ -17,7 +17,11 @@ export function renderNav(page: Page, cv?: string): string {
     ['Contact', `${base}#contact`],
   ]
   return `<nav class="nav" aria-label="Sections">${links
-    .map(([label, href]) => `<a href="${href}"${page === 'about' && label === 'About' ? ' aria-current="page"' : ''}>${label}</a>`)
+    // Volunteering is left out of the row on phones (CSS), so the CV button has room; the section is still on the page.
+    .map(
+      ([label, href]) =>
+        `<a href="${href}"${label === 'Volunteering' ? ' class="nav-wide"' : ''}${page === 'about' && label === 'About' ? ' aria-current="page"' : ''}>${label}</a>`,
+    )
     .join('')}${
     cv ? `<a class="nav-cv" href="${esc(cv)}" download aria-label="Download CV">${downloadIcon}<span>CV</span></a>` : ''
   }</nav>`

@@ -163,6 +163,8 @@ test('hero buttons: See projects glides down to #work, About me goes to /about',
 })
 
 test('nav has exactly Work → #work, Volunteering → #voluntary, About → /about, Contact → #contact', () => {
+  // Only Volunteering is marked to drop out of the phone nav, making room for the CV button.
+  expect([...mount().querySelectorAll('header nav a.nav-wide')].map(a => text(a))).toEqual(['Volunteering'])
   const nav = [...mount().querySelectorAll('header nav a:not(.nav-cv)')]
   expect(nav.map(a => [text(a), a.getAttribute('href')])).toEqual([
     ['Work', '#work'],
