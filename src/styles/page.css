@@ -1198,11 +1198,11 @@ main,
   .nav .nav-wide {
     display: none;
   }
-  /* Phones: the first screen hugs the hero instead of filling the screen, so the projects come sooner. */
+  /* Phones: the first screen fills the screen under the bar, so the Projects heading waits just
+     below the fold and the scroll cue's line has somewhere to draw to. */
   .top {
-    min-height: 0;
+    min-height: calc(100svh - var(--bar-h, 60px));
   }
-  /* The Projects heading now follows right after the hero, so the scroll cue would only repeat it. */
   .scroll-cue {
     margin-top: 8px;
     padding-bottom: 32px;
