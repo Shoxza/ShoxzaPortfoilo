@@ -52,3 +52,20 @@ test('the sitemap lists every page at its canonical address, and robots.txt poin
   expect(robots).toMatch(/^Allow: \/$/m)
   expect(robots).toContain('Sitemap: https://www.shoxza.no/sitemap.xml')
 })
+
+test('404: the safety car page, with a way home, kept out of search results', () => {
+  const html = injectPage(readFileSync('404.html', 'utf8'), 'notfound')
+  document.documentElement.innerHTML = html.replace(/^<!doctype html>/i, '')
+  expect(document.querySelector('main#lost')).not.toBeNull()
+  expect(document.querySelector('h1')!.textContent).toBe('404: Oops, wrong corner.')
+  expect(document.querySelector('meta[name="robots"]')!.getAttribute('content')).toBe('noindex')
+  const links = [...document.querySelectorAll('main a')].map(a => [a.textContent, a.getAttribute('href')])
+  expect(links).toEqual([
+    ['Back to the pits', '/'],
+    ['See projects', '/#work'],
+  ])
+  // The nav works from any missing URL: section links go back to the home page.
+  expect(document.querySelector('nav a')!.getAttribute('href')).toBe('/#work')
+  expect(document.querySelector('nav a[aria-current]')).toBeNull()
+  expect(document.querySelector('.lost-stage')!.getAttribute('aria-hidden')).toBe('true')
+})

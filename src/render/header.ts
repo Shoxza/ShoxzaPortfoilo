@@ -1,7 +1,7 @@
 import type { Profile } from '../data/types'
 import { esc } from './escape'
 
-export type Page = 'home' | 'about'
+export type Page = 'home' | 'about' | 'notfound'
 
 const downloadIcon =
   '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.5 8 9.75l3.25-3.25M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
@@ -54,9 +54,9 @@ const arrow = (dir: 'down' | 'right') =>
   }" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
 
 export function renderHeader(p: Profile, helmetSvg: string, page: Page): string {
-  if (page === 'about') {
-    return `<a class="skip" href="#about">Skip to content</a>
-${renderBar(p, helmetSvg, 'about')}`
+  if (page === 'about' || page === 'notfound') {
+    return `<a class="skip" href="#${page === 'about' ? 'about' : 'lost'}">Skip to content</a>
+${renderBar(p, helmetSvg, page)}`
   }
   return `<a class="skip" href="#work">Skip to projects</a>
 ${renderBar(p, helmetSvg, 'home')}

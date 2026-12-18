@@ -8,7 +8,8 @@ function renderFromData(): Plugin {
     name: 'render-from-data',
     transformIndexHtml: {
       order: 'pre',
-      handler: (html, ctx) => injectPage(html, ctx.path.endsWith('about.html') ? 'about' : 'home'),
+      handler: (html, ctx) =>
+        injectPage(html, ctx.path.endsWith('about.html') ? 'about' : ctx.path.endsWith('404.html') ? 'notfound' : 'home'),
     },
     handleHotUpdate({ file, server }) {
       if (/src[\\/](data|render|assets)[\\/]/.test(file)) server.ws.send({ type: 'full-reload' })
@@ -19,7 +20,7 @@ function renderFromData(): Plugin {
 export default defineConfig({
   plugins: [renderFromData()],
   build: {
-    rollupOptions: { input: { main: 'index.html', about: 'about.html' } },
+    rollupOptions: { input: { main: 'index.html', about: 'about.html', notfound: '404.html' } },
   },
   test: {
     environment: 'jsdom',
