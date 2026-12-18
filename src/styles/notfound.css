@@ -40,47 +40,101 @@
   font-variation-settings: 'wdth' 125;
   letter-spacing: -0.04em;
   line-height: 0.85;
-  color: transparent;
-  -webkit-text-stroke: 2px #4c4943;
+  /* A faint fill and a stroke at 3.4:1, so the 404 reads clearly without fighting the title. */
+  color: #23221f;
+  -webkit-text-stroke: max(2px, 0.008em) #74706a;
   user-select: none;
 }
-/* The donut sits on the 0, scaled to it. */
+/* The car laps the ring of the 0, as if it were a track. Measured from Archivo at wdth 125,
+   weight 900: the 0's centre is 0.414em down the line box and 0.02em right of the glyph's middle
+   (the letter-spacing trims the right side), and the middle of its ring is an oval 0.248em ×
+   0.284em from there. .lost-hole is a box on that centre; everything is in em. */
 .lost-0 {
   position: relative;
   display: inline-block;
 }
-.lost-donut {
+.lost-hole {
+  position: absolute;
+  left: calc(50% + 0.02em);
+  top: 0.414em;
+  width: 0.265em;
+  height: 0.43em;
+  translate: -50% -50%;
+}
+.lost-marks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* Tyre marks, in two layers, each a pair of lines from the two rear tyres. Every ellipse has
+   pathLength 1000 and, like the car, starts at the right and runs clockwise, so a dash can be
+   kept exactly behind the car.
+   - Worn: old rubber already laid on the ring, broken and patchy.
+   - Trail: fresh marks following the car, darkest at the tyres and fading out in three steps. */
+.lost-marks ellipse {
+  fill: none;
+  stroke-linecap: round;
+}
+.lost-worn-a {
+  stroke: #0e0d0c;
+  stroke-width: 7;
+  opacity: 0.45;
+  stroke-dasharray: 90 14 40 22 150 10 60 30 120 18;
+}
+.lost-worn-b {
+  stroke: #141312;
+  stroke-width: 4;
+  opacity: 0.55;
+  stroke-dasharray: 30 40 110 12 70 26 20 50;
+  stroke-dashoffset: 200;
+}
+.lost-trail ellipse {
+  stroke: #080707;
+}
+/* Dash T plus gap = exactly one lap (1000), so the dash wraps; offset T puts it just behind the start. */
+.lost-trail-1 {
+  stroke-width: 9;
+  opacity: 0.95;
+  stroke-dasharray: 140 860;
+  stroke-dashoffset: 140;
+}
+.lost-trail-2 {
+  stroke-width: 8;
+  opacity: 0.5;
+  stroke-dasharray: 340 660;
+  stroke-dashoffset: 340;
+}
+.lost-trail-3 {
+  stroke-width: 7;
+  opacity: 0.22;
+  stroke-dasharray: 620 380;
+  stroke-dashoffset: 620;
+}
+/* The car's path is an oval (0.248em × 0.284em radii, the middle of the 0's ring): .lost-x swings it side to side and .lost-y up
+   and down a quarter-lap behind, which traces the oval, while .lost-spin turns the car with it. */
+.lost-x {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 1.02em;
-  height: 1.02em;
-  translate: -50% -48%;
+  transform: translateX(0.248em);
+}
+.lost-spin {
+  position: absolute;
+  width: 0.157em;
+  height: 0.173em;
+  left: -0.0785em;
+  top: -0.063em;
+  transform-origin: 0.0785em 0.063em;
+  /* Nose tucked in a little, sliding round the ring like a car drifting. */
+  transform: rotate(205deg);
+}
+.lost-car {
+  display: block;
+  width: 100%;
+  height: 100%;
   overflow: visible;
-}
-.lost-mark {
-  fill: none;
-  stroke: #0c0b0a;
-  stroke-width: 10;
-  stroke-linecap: round;
-  opacity: 0.9;
-  stroke-dasharray: 620;
-  stroke-dashoffset: 620;
-}
-.lost-mark--2 {
-  stroke-width: 7;
-  opacity: 0.7;
-}
-.lost-mark--3 {
-  stroke-width: 4;
-  stroke: #2a2825;
-}
-.lost-orbit {
-  transform-origin: 150px 150px;
-}
-.lost-slide {
-  transform-box: fill-box;
-  transform-origin: center;
 }
 .lost-puff {
   fill: #8f8a82;
@@ -118,20 +172,25 @@
 
 /* Motion runs without JavaScript, and never for people who ask for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  .lost-mark {
-    animation: lost-marks 3.2s linear infinite;
+  /* Each trail dash moves one lap per car lap (1.2s), so it stays glued to the car's tyres. */
+  .lost-trail-1 {
+    animation: lost-trail-1 1.2s linear infinite;
   }
-  .lost-mark--2 {
-    animation-delay: -1.1s;
+  .lost-trail-2 {
+    animation: lost-trail-2 1.2s linear infinite;
   }
-  .lost-mark--3 {
-    animation-delay: -2.2s;
+  .lost-trail-3 {
+    animation: lost-trail-3 1.2s linear infinite;
   }
-  .lost-orbit {
-    animation: lost-orbit 1.5s linear infinite;
+  .lost-x {
+    animation: lost-x 0.6s ease-in-out infinite alternate;
   }
-  .lost-slide {
-    animation: lost-slide 0.18s ease-in-out infinite alternate;
+  .lost-y {
+    display: block;
+    animation: lost-y 0.6s ease-in-out -0.3s infinite alternate;
+  }
+  .lost-spin {
+    animation: lost-spin 1.2s linear infinite;
   }
   .lost-puff {
     animation: lost-puff 1.5s ease-out infinite;
@@ -155,22 +214,43 @@
     animation: lost-kerb 3.6s ease-in-out infinite;
   }
 }
-@keyframes lost-marks {
+@keyframes lost-trail-1 {
   to {
-    stroke-dashoffset: -620;
+    stroke-dashoffset: -860;
   }
 }
-@keyframes lost-orbit {
+@keyframes lost-trail-2 {
   to {
-    transform: rotate(360deg);
+    stroke-dashoffset: -660;
   }
 }
-@keyframes lost-slide {
+@keyframes lost-trail-3 {
+  to {
+    stroke-dashoffset: -380;
+  }
+}
+@keyframes lost-x {
   from {
-    transform: rotate(-9deg);
+    transform: translateX(0.248em);
   }
   to {
-    transform: rotate(9deg);
+    transform: translateX(-0.248em);
+  }
+}
+@keyframes lost-y {
+  from {
+    transform: translateY(-0.284em);
+  }
+  to {
+    transform: translateY(0.284em);
+  }
+}
+@keyframes lost-spin {
+  from {
+    transform: rotate(205deg);
+  }
+  to {
+    transform: rotate(565deg);
   }
 }
 @keyframes lost-puff {
@@ -180,7 +260,7 @@
   }
   100% {
     opacity: 0;
-    transform: scale(2.8) translate(10px, -14px);
+    transform: scale(2.4);
   }
 }
 @keyframes lost-lamp {
@@ -210,12 +290,6 @@
   }
   94% {
     transform: none;
-  }
-}
-/* Reduced motion: the marks are already laid and the car is parked on them. */
-@media (prefers-reduced-motion: reduce) {
-  .lost-mark {
-    stroke-dashoffset: 0;
   }
 }
 
