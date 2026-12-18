@@ -1108,43 +1108,63 @@ main,
 }
 
 /* ---------- ticker ---------- */
+/* A timing-screen strip: four equal readouts, each a small label over its live value, centred,
+   with hairline dividers. Fixed columns mean live values never shift the layout. */
 .ticker {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 44px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: center;
-  padding-block: 16px;
+  padding-block: 18px;
   margin-bottom: 0;
   background: var(--ticker);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
   font-size: 15px;
   color: var(--dust);
   border-radius: 14px 14px 0 0;
 }
 .ticker .cell {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
+  padding: 2px 18px;
+  text-align: center;
+}
+.ticker .cell + .cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 1px;
+  background: #2c2b28;
+}
+.ticker .k {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 120;
 }
 .ticker b {
-  display: inline-block;
-  font-weight: 500;
+  display: block;
+  max-width: 100%;
+  font-weight: 600;
   color: var(--chalk);
   text-shadow: var(--glow-sm);
 }
-.ticker .status {
-  width: 7ch;
-}
-/* Fixed widths: values change live, the layout must not. */
 .ticker .trunc {
-  width: 26ch;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  vertical-align: bottom;
 }
 .ticker [data-t='time'] {
-  min-width: 5ch;
+  font-variant-numeric: tabular-nums;
 }
 .dot {
   width: 7px;
@@ -1155,6 +1175,20 @@ main,
 .ticker[data-status='online'] .dot {
   background: #5bc27a;
   box-shadow: 0 0 8px #5bc27a;
+  animation: dot-live 2.4s ease-in-out infinite;
+}
+.ticker[data-status='online'] .status {
+  color: #8fdca6;
+}
+@keyframes dot-live {
+  50% {
+    box-shadow: 0 0 0 4px rgba(91, 194, 122, 0.18), 0 0 10px #5bc27a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker[data-status='online'] .dot {
+    animation: none;
+  }
 }
 .no-js .ticker {
   display: none;
@@ -1308,12 +1342,36 @@ main,
   .run .n {
     white-space: normal;
   }
+  /* Phones: a 2 × 2 grid of readouts with a hairline cross between them. */
   .ticker {
-    gap: 6px 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+    padding-block: 16px;
     font-size: 14px;
   }
-  .ticker .trunc {
-    width: 21ch;
+  .ticker .cell {
+    padding: 2px 12px;
+  }
+  .ticker .cell + .cell::before {
+    content: none;
+  }
+  .ticker .cell:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 10%;
+    bottom: 10%;
+    width: 1px;
+    background: #2c2b28;
+  }
+  .ticker .cell:nth-child(n + 3)::after {
+    content: '';
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    top: -8px;
+    height: 1px;
+    background: #2c2b28;
   }
 }
 

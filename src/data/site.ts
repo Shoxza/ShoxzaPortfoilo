@@ -93,7 +93,7 @@ export const site: Site = {
       // The site only loads on NTNU's network or VPN, so no link yet.
       // Screenshots taken 2026-11-18.
       slug: 'hcai-lab',
-      name: 'HCAI Lab website',
+      name: 'HCAI Lab',
       kind: 'school',
       year: 2026,
       stack: ['React', 'Node', 'Express', 'MongoDB'],

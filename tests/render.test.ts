@@ -264,7 +264,7 @@ test('PENDING never leaks into the page', () => {
 test('HCAI lab: school team project, front-page screenshot, no link', () => {
   const doc = mount()
   const a = doc.querySelector('#p-hcai-lab')!
-  expect(text(a.querySelector('h2'))).toBe('HCAI Lab website')
+  expect(text(a.querySelector('h2'))).toBe('HCAI Lab')
   expect(a.querySelector('.desc')?.textContent).toContain('HCAI lab at NTNU Gjøvik')
   expect([...a.querySelectorAll('.features li')].map(text)).toEqual([
     'Automated news feed',
