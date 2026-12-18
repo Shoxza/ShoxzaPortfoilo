@@ -149,7 +149,7 @@ export function renderToolbox(site: Site): string {
   <h2 id="toolbox-h">My Toolbox</h2>
   <p class="toolbox-intro">What my projects are built with.</p>
   <div class="chest">
-    <div class="chest-top" aria-hidden="true"><span class="chest-badge">${esc(site.profile.name)} <b>#${site.profile.number}</b></span><span>${skills.length} tools · ${filled.length} drawers</span></div>
+    <div class="chest-top" aria-hidden="true"><span class="chest-badge">${esc(site.profile.name)} <b>#${site.profile.number}</b></span><span>${skills.length} tools</span></div>
     ${drawers}
   </div>
 </section>`

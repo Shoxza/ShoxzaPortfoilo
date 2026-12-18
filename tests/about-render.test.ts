@@ -267,3 +267,10 @@ test('turns pinned to corners sit on them; the turns between are spread evenly',
   // No pins at all: the old even spread.
   expect(turnFractions([{}, {}, {}])).toEqual([0.03, 0.47, 0.91])
 })
+
+test('a short bio sits under the greeting, before the intro to the lap', () => {
+  const doc = mount()
+  const bio = doc.querySelector('.about-hello .bio')!
+  expect(bio.textContent).toBe(about.bio)
+  expect(bio.nextElementSibling?.classList.contains('intro')).toBe(true)
+})

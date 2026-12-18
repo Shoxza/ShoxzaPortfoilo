@@ -164,8 +164,8 @@ main,
   margin-left: 14px;
   padding-left: 14px;
   border-left: 2px solid var(--blue-text);
-  color: var(--dust);
-  text-shadow: none;
+  color: var(--chalk);
+  text-shadow: 0 0 18px rgba(236, 232, 225, 0.18);
   text-transform: uppercase;
   font-size: 0.82em;
   font-weight: 700;
@@ -198,6 +198,15 @@ main,
 .who .where {
   color: var(--dust);
   font-size: 18px;
+}
+/* What I build: a full row of its own under the name, before the buttons. */
+.pitch {
+  flex-basis: 100%;
+  max-width: 34em;
+  margin-top: -8px;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--sand);
 }
 
 /* Hero buttons: a filled blue primary (down to the projects) and an outlined secondary (About). */
@@ -273,38 +282,143 @@ main,
   outline: none;
 }
 
+/* The scroll cue: a racing line in a groove. Idle, a blue segment glides down it. Once you scroll
+   (cue.ts), the line takes over: it stretches down the page towards the Projects heading, filling blue
+   behind a glowing tip, and when the tip reaches the heading the heading lights up. */
 .scroll-cue {
+  position: relative;
+  z-index: 1;
   align-self: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px 32px;
-  font-size: 15px;
-  font-weight: 600;
+  gap: 18px;
+  margin-top: 24px;
+  padding: 12px 24px 56px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 120;
   color: var(--dust);
   text-decoration: none;
+  transition: color 0.25s;
 }
 .scroll-cue:hover {
   color: var(--chalk);
 }
-/* A short racing line running down a groove. */
-.cue-track {
+/* --len: the line's length (grows while scrolling); --p: how much of it is filled, 0 to 1. */
+.cue-line {
+  --len: 110px;
+  --p: 0;
   position: relative;
-  width: 3px;
-  height: 56px;
-  border-radius: 2px;
-  background: #3a3833;
-  overflow: hidden;
+  width: 4px;
+  height: var(--len);
+  /* Only the line's own box takes space; the stretch hangs down over the gap below. */
+  margin-bottom: calc(110px - var(--len));
 }
+.cue-track,
+.cue-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+}
+.cue-track {
+  background: #34322e;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+/* Idle: a racing line gliding down the groove, its ends fading out. */
 .cue-track::after {
   content: '';
   position: absolute;
   inset: 0 0 auto;
-  height: 40%;
+  height: 34%;
   border-radius: 2px;
-  background: var(--blue);
-  box-shadow: 0 0 8px rgba(71, 129, 215, 0.8);
+  background: linear-gradient(transparent, var(--blue) 40%, #9cc0f2);
+  box-shadow: 0 0 10px rgba(71, 129, 215, 0.9);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.scroll-cue.idle .cue-track::after {
+  opacity: 1;
+}
+/* Scrolling: the blue fill behind the tip, fading in from the top. */
+.cue-fill {
+  bottom: auto;
+  height: calc(var(--p) * 100%);
+  background: linear-gradient(rgba(71, 129, 215, 0), var(--blue) 30%, #7fa8ea);
+  box-shadow: 0 0 12px rgba(71, 129, 215, 0.6);
+}
+/* The tip: a bright dot with a halo, like a car's light at night. */
+.cue-tip {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--p) * 100%);
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  border-radius: 50%;
+  background: #dfe9fb;
+  box-shadow: 0 0 0 3px rgba(71, 129, 215, 0.55), 0 0 18px 4px rgba(71, 129, 215, 0.85), 0 0 46px 10px rgba(71, 129, 215, 0.35);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: opacity 0.25s, transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.scroll-cue.drawing .cue-tip {
+  opacity: 1;
+  transform: none;
+}
+/* Arrived: the tip bursts and fades, the line dims behind it. */
+.scroll-cue.done .cue-tip {
+  opacity: 0;
+  transform: scale(2.6);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.scroll-cue.done .cue-fill {
+  opacity: 0.35;
+  transition: opacity 0.8s;
+}
+.cue-arrow {
+  width: 18px;
+  height: 18px;
+  margin-top: -6px;
+  color: var(--blue-text);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.scroll-cue:not(.idle) .cue-arrow {
+  opacity: 0;
+  transform: translateY(6px);
+}
+/* The Projects heading lights up as the line reaches it. */
+@keyframes title-lit {
+  0% {
+    text-shadow: 0 0 0 rgba(71, 129, 215, 0);
+  }
+  25% {
+    text-shadow: 0 0 22px rgba(71, 129, 215, 0.9), 0 0 60px rgba(71, 129, 215, 0.45);
+    color: #f4f7fd;
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(71, 129, 215, 0);
+  }
+}
+.section-title.lit {
+  animation: title-lit 1.2s ease-out;
+}
+
+/* ---------- big section headings (Projects, My Toolbox, Contact) ---------- */
+.section-title {
+  margin-bottom: 20px;
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'wdth' 118;
+}
+/* Jumping to the projects (nav, hero button) keeps their heading in view above the bar. */
+#work {
+  scroll-margin-top: calc(88px + 76px);
 }
 
 /* ---------- board: tower + feed ---------- */
@@ -402,7 +516,7 @@ main,
   flex-wrap: wrap;
   gap: 6px 18px;
   padding: 6px 20px 12px;
-  font-size: 13px;
+  font-size: 14px;
   color: var(--dust);
 }
 .legend li {
@@ -858,7 +972,7 @@ main,
   font-variation-settings: 'wdth' 110;
 }
 .tool-where {
-  font-size: 13px;
+  font-size: 14px;
   color: var(--dust);
 }
 /* Each project name opens that project up in the tower. */
@@ -933,6 +1047,11 @@ main,
   letter-spacing: -0.025em;
   font-variation-settings: 'wdth' 118;
   margin-bottom: 18px;
+}
+.contact-note {
+  margin: -6px 0 18px;
+  font-size: 17px;
+  color: var(--sand);
 }
 .contact-links {
   display: flex;
@@ -1025,7 +1144,37 @@ main,
     display: none;
   }
   .nav {
-    gap: 16px;
+    gap: 4px;
+  }
+  /* Phones: each nav link gets a tap area at least 44px tall. */
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+  /* Phones: the first screen hugs the hero instead of filling the screen, so the projects come sooner. */
+  .top {
+    min-height: 0;
+  }
+  /* The Projects heading now follows right after the hero, so the scroll cue would only repeat it. */
+  .scroll-cue {
+    margin-top: 8px;
+    padding-bottom: 32px;
+  }
+  .hero {
+    padding-top: 40px;
+  }
+  .pitch {
+    margin-top: 0;
+    font-size: 17px;
+  }
+  /* Project links in the toolbox: roomier lines, easier to tap. */
+  .tool-where {
+    line-height: 1.9;
+  }
+  #work {
+    scroll-margin-top: calc(72px + 64px);
   }
   .hero {
     flex-direction: column;
@@ -1049,6 +1198,8 @@ main,
     --id-gap: 14px;
     --name-fs: clamp(42px, 14.5vw, 96px);
     padding-right: 0;
+    /* Full width, so the helmet parks at the right edge rather than on the end of the name. */
+    align-self: stretch;
   }
   .id-text {
     /* The uncovered edge follows the helmet's centre. */

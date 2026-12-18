@@ -44,6 +44,8 @@ export type Photo = Shot
 export interface About {
   /** The big hello at the top of the page. */
   greeting: string
+  /** A few lines on who you are, under the greeting. */
+  bio: string
   intro: string
   /** Optional portrait beside the greeting. */
   photo?: Photo
@@ -63,6 +65,7 @@ export interface About {
 
 export const about: About = {
   greeting: "Hi, I'm Ben",
+  bio: "I'm a web development student at NTNU Gjøvik. I'm Irish and have been living in Norway since 2009. I build websites for Gjøvik Technology Racing and lead the web committee at Darling, and in my spare time I love to play video games watch sports and build things.",
   intro:
     "Here's how I got here, laid out as a lap of Spa. Each corner is a stop along the way.",
   photo: { src: '/about/ben.webp', alt: 'Ben in an NTNU hoodie with the Darling logo on the sleeve', width: 440, height: 440 },

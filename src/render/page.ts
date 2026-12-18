@@ -11,6 +11,7 @@ export function renderPage(site: Site, helmetSvg: string): string {
   return `<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">${tyreSymbol}</svg>
 ${renderHeader(site.profile, helmetSvg, 'home')}
 <main>
+  <h2 class="section-title" id="work-h">Projects</h2>
   <div class="board">
     ${renderTower(site)}
     ${renderFeed(site.projects)}

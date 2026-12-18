@@ -329,3 +329,22 @@ test('toolbox: a tool chest of native <details> drawers, the first one open, eac
   expect(react.querySelector('.tool-count')!.textContent).toBe('Used in 3 projects3')
   expect(react.querySelectorAll('a[data-open]')).toHaveLength(3)
 })
+
+test('hero: a pitch line under the name, one location, and a CV button only once a CV is set', () => {
+  const doc = mount()
+  expect(text(doc.querySelector('.hero .pitch'))).toBe(site.profile.pitch)
+  expect(doc.querySelectorAll('a[download]')).toHaveLength(0)
+  const withCv = mount({ ...site, profile: { ...site.profile, cv: '/cv.pdf' } })
+  const cvs = [...withCv.querySelectorAll<HTMLAnchorElement>('a[download]')]
+  expect(cvs.map(a => a.getAttribute('href'))).toEqual(['/cv.pdf', '/cv.pdf'])
+  expect(cvs[0].closest('.cta')).not.toBeNull()
+  expect(cvs[1].closest('#contact')).not.toBeNull()
+})
+
+test('the projects get a big heading that labels the tower, and Contact says what to get in touch about', () => {
+  const doc = mount()
+  const h = doc.querySelector('h2.section-title')!
+  expect(text(h)).toBe('Projects')
+  expect(doc.getElementById('work')!.getAttribute('aria-labelledby')).toBe(h.id)
+  expect(text(doc.querySelector('#contact .contact-note'))).toBe(site.profile.contactNote)
+})

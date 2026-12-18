@@ -61,11 +61,14 @@ ${renderBar(p, helmetSvg, 'home')}
       <div class="helmet">${helmetSvg}</div>
     </div>
     <p class="who"><span class="where">${esc(p.location)}</span></p>
+    <p class="pitch">${esc(p.pitch)}</p>
     <div class="cta">
       <a class="btn btn--primary" href="#work" data-glide>See projects${arrow('down')}</a>
-      <a class="btn btn--ghost" href="/about">About me${arrow('right')}</a>
+      <a class="btn btn--ghost" href="/about">About me${arrow('right')}</a>${
+        p.cv ? `\n      <a class="btn btn--ghost" href="${esc(p.cv)}" download>Download CV</a>` : ''
+      }
     </div>
   </div>
-  <a class="scroll-cue" href="#work" data-glide><span>Projects</span><span class="cue-track" aria-hidden="true"></span></a>
+  <a class="scroll-cue idle" href="#work" data-glide data-cue><span>Projects</span><span class="cue-line" aria-hidden="true"><span class="cue-track"></span><span class="cue-fill"></span><span class="cue-tip"></span></span><svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </div>`
 }

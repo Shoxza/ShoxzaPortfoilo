@@ -11,6 +11,14 @@
   text-shadow: var(--glow-lg);
   text-wrap: balance;
 }
+/* Who I am, then the lap: the bio reads first, the intro hands over to the map. */
+.bio {
+  margin-top: 18px;
+  max-width: 58ch;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--sand);
+}
 .intro {
   margin-top: 18px;
   max-width: 46ch;
@@ -892,6 +900,9 @@
   }
   .intro {
     font-size: 18px;
+  }
+  .bio {
+    font-size: 17px;
   }
   /* Phones: the zoom buttons get their own strip above the map instead of covering a corner
      of it, so they never sit on a pin. */

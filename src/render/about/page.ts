@@ -29,6 +29,7 @@ export function renderAboutPage(a: About, site: Site, helmetSvg: string): string
   <section class="about-head${a.photo ? ' about-head--photo' : ''}">
     <div class="about-hello">
       <h1>${esc(a.greeting)}</h1>
+      <p class="bio">${esc(a.bio)}</p>
       <p class="intro">${esc(a.intro)}</p>
     </div>
     ${a.photo ? `<img class="portrait" src="${esc(a.photo.src)}" alt="${esc(a.photo.alt)}" width="${a.photo.width}" height="${a.photo.height}">` : ''}

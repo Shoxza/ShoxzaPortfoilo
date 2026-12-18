@@ -1,6 +1,7 @@
 import { inject } from '@vercel/analytics'
 import { initBar } from './bar'
 import { initCarousel } from './carousel'
+import { initCue } from './cue'
 import { initDemo } from './demo'
 import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
@@ -13,6 +14,7 @@ inject()
 
 function start() {
   initBar(window, document.querySelector<HTMLElement>('[data-bar]'))
+  initCue(window, document)
   initSelection(document, {
     mobileQuery: matchMedia('(max-width: 859px)'),
     reduced: prefersReducedMotion(),

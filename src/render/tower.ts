@@ -66,7 +66,7 @@ export function renderTower(site: Site): string {
   const crew = site.crew.map(renderCrewRole).join('')
   return `<div class="tower">
   <section id="work" class="tower-part" aria-labelledby="work-h">
-    <div class="lbl"><h2 id="work-h">Projects</h2><span aria-hidden="true">Year</span></div>
+    <div class="lbl" aria-hidden="true"><span>Project</span><span>Year</span></div>
     <ol class="runs">${rows}</ol>
     <ul class="legend" aria-label="Tyre colours">${legend}</ul>
   </section>
