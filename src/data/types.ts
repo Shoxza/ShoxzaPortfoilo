@@ -58,7 +58,7 @@ export interface Profile {
   /** One line under the name on what you build: the first thing a visitor reads after who you are. */
   pitch: string
   location: string
-  /** Optional: path to a CV in public/, such as '/cv.pdf'. When set, a Download CV button shows in the hero and Contact. */
+  /** Optional: path to a CV in public/, such as '/cv.pdf'. When set, a CV download button shows in the nav and in Contact. */
   cv?: string
   /** The line above the contact buttons. */
   contactNote: string

@@ -102,11 +102,13 @@ test('contact omits email/LinkedIn while PENDING and always shows GitHub', () =>
   const pending = clone()
   pending.profile.email = PENDING
   pending.profile.linkedin = PENDING
+  pending.profile.cv = undefined
   let links = [...mount(pending).querySelectorAll('#contact a')]
   expect(links.map(a => a.getAttribute('href'))).toEqual(['https://github.com/Shoxza'])
   const s = clone()
   s.profile.email = 'hi@shoxza.no'
   s.profile.linkedin = 'https://www.linkedin.com/in/shoxza'
+  s.profile.cv = undefined
   links = [...mount(s).querySelectorAll('#contact a')]
   expect(links.map(a => a.getAttribute('href'))).toEqual([
     'mailto:hi@shoxza.no',
@@ -161,7 +163,7 @@ test('hero buttons: See projects glides down to #work, About me goes to /about',
 })
 
 test('nav has exactly Work → #work, Volunteering → #voluntary, About → /about, Contact → #contact', () => {
-  const nav = [...mount().querySelectorAll('header nav a')]
+  const nav = [...mount().querySelectorAll('header nav a:not(.nav-cv)')]
   expect(nav.map(a => [text(a), a.getAttribute('href')])).toEqual([
     ['Work', '#work'],
     ['Volunteering', '#voluntary'],
@@ -331,14 +333,17 @@ test('toolbox: a tool chest of native <details> drawers, the first one open, eac
 })
 
 test('hero: a pitch line under the name, one location, and a CV button only once a CV is set', () => {
-  const doc = mount()
+  const doc = mount({ ...site, profile: { ...site.profile, cv: undefined } })
   expect(text(doc.querySelector('.hero .pitch'))).toBe(site.profile.pitch)
   expect(doc.querySelectorAll('a[download]')).toHaveLength(0)
   const withCv = mount({ ...site, profile: { ...site.profile, cv: '/cv.pdf' } })
   const cvs = [...withCv.querySelectorAll<HTMLAnchorElement>('a[download]')]
   expect(cvs.map(a => a.getAttribute('href'))).toEqual(['/cv.pdf', '/cv.pdf'])
-  expect(cvs[0].closest('.cta')).not.toBeNull()
+  // In the nav (labelled for screen readers) and in Contact, not among the hero buttons.
+  expect(cvs[0].closest('header nav')).not.toBeNull()
+  expect(cvs[0].getAttribute('aria-label')).toBe('Download CV')
   expect(cvs[1].closest('#contact')).not.toBeNull()
+  expect(withCv.querySelector('.cta a[download]')).toBeNull()
 })
 
 test('the projects get a big heading that labels the tower, and Contact says what to get in touch about', () => {

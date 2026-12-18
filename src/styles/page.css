@@ -80,6 +80,7 @@ main,
 
 .nav {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 28px;
   font-size: 15px;
@@ -90,6 +91,35 @@ main,
 }
 .nav a:hover {
   color: var(--chalk);
+}
+/* The CV download: a small outlined pill at the end of the nav, blue so it reads as an action. */
+.nav .nav-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -6px;
+  padding: 5px 12px 5px 10px;
+  border: 1px solid rgba(71, 129, 215, 0.6);
+  border-radius: 999px;
+  color: var(--blue-text);
+  font-weight: 700;
+  line-height: 1;
+  transition: color 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+.nav .nav-cv svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.nav .nav-cv:hover,
+.nav .nav-cv:focus-visible {
+  color: var(--chalk);
+  border-color: var(--blue);
+  background: rgba(71, 129, 215, 0.15);
+  box-shadow: var(--glow-sm);
+}
+.nav .nav-cv:hover svg {
+  transform: translateY(2px);
 }
 .nav a[aria-current='page'] {
   color: var(--chalk);
@@ -1153,6 +1183,11 @@ main,
     min-height: 44px;
     padding: 0 6px;
   }
+  .nav .nav-cv {
+    min-height: 34px;
+    margin-left: 4px;
+    padding: 0 10px 0 8px;
+  }
   /* Phones: the first screen hugs the hero instead of filling the screen, so the projects come sooner. */
   .top {
     min-height: 0;
@@ -1274,8 +1309,19 @@ main,
 
 /* Small phones: four nav links beside the helmet need a touch less room. */
 @media (max-width: 400px) {
+  /* Small phones: four links and the CV button share one row, so the CV button shows just its icon. */
   .nav {
-    gap: 13px;
-    font-size: 14px;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .nav a {
+    padding: 0 2px;
+  }
+  .nav .nav-cv {
+    margin-left: 2px;
+    padding: 0 9px;
+  }
+  .nav .nav-cv span {
+    display: none;
   }
 }

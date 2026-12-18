@@ -3,8 +3,12 @@ import { esc } from './escape'
 
 export type Page = 'home' | 'about'
 
-/** Same four links on both pages; on About they point back to the main page's sections. */
-export function renderNav(page: Page): string {
+const downloadIcon =
+  '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v7M4.75 6.5 8 9.75l3.25-3.25M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+/** Same four links on both pages; on About they point back to the main page's sections.
+ *  With a CV set, a small CV download button ends the row. */
+export function renderNav(page: Page, cv?: string): string {
   const base = page === 'home' ? '' : '/'
   const links: [string, string][] = [
     ['Work', `${base}#work`],
@@ -14,7 +18,9 @@ export function renderNav(page: Page): string {
   ]
   return `<nav class="nav" aria-label="Sections">${links
     .map(([label, href]) => `<a href="${href}"${page === 'about' && label === 'About' ? ' aria-current="page"' : ''}>${label}</a>`)
-    .join('')}</nav>`
+    .join('')}${
+    cv ? `<a class="nav-cv" href="${esc(cv)}" download aria-label="Download CV">${downloadIcon}<span>CV</span></a>` : ''
+  }</nav>`
 }
 
 /**
@@ -33,7 +39,7 @@ function renderBar(p: Profile, helmetSvg: string, page: Page): string {
   return `<header class="bar" data-bar>
   <div class="bar-in">
     ${brand}<span class="helmet">${helmet}</span><span class="brand-name">${esc(p.handle)}</span></a>
-    ${renderNav(page)}
+    ${renderNav(page, p.cv)}
   </div>
 </header>`
 }
@@ -64,9 +70,7 @@ ${renderBar(p, helmetSvg, 'home')}
     <p class="pitch">${esc(p.pitch)}</p>
     <div class="cta">
       <a class="btn btn--primary" href="#work" data-glide>See projects${arrow('down')}</a>
-      <a class="btn btn--ghost" href="/about">About me${arrow('right')}</a>${
-        p.cv ? `\n      <a class="btn btn--ghost" href="${esc(p.cv)}" download>Download CV</a>` : ''
-      }
+      <a class="btn btn--ghost" href="/about">About me${arrow('right')}</a>
     </div>
   </div>
   <a class="scroll-cue idle" href="#work" data-glide data-cue><span>Projects</span><span class="cue-line" aria-hidden="true"><span class="cue-track"></span><span class="cue-fill"></span><span class="cue-tip"></span></span><svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3.5 6 8 10.5 12.5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>

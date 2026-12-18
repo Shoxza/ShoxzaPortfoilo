@@ -12,6 +12,7 @@ export const site: Site = {
     location: 'Gjøvik, Norway',
     contactNote: 'Get in touch about work, a project, or just to talk F1.',
     email: 'benjaminhughes19@hotmail.com',
+    cv: '/Ben-Hughes-Tretnes-CV.pdf',
     linkedin: 'https://www.linkedin.com/in/ben-hughes-tretnes-163a77387/',
     github: 'https://github.com/Shoxza',
     discordId: '250990757962448897',
