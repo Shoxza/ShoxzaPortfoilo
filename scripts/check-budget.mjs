@@ -17,8 +17,9 @@ function walk(dir) {
 // Not fetched on page load: fonts (not counted), images only link previews and
 // home-screen icons request, and lazy-loaded photos (project screenshots in panels you have to
 // open, Piper's gallery near the bottom of About), the CV PDF (only downloaded on a click),
-// and the 404 page (only served for a missing URL).
-const notFirstLoad = [/\.woff2?$/, /og\.png$/, /apple-touch-icon\.png$/, /[\\/]projects[\\/]/, /[\\/]piper[\\/]/, /\.pdf$/, /404\.html$/]
+// the 404 page (only served for a missing URL), and the easter eggs and their
+// picture (loaded on the first click on one).
+const notFirstLoad = [/\.woff2?$/, /og\.png$/, /apple-touch-icon\.png$/, /[\\/]projects[\\/]/, /[\\/]piper[\\/]/, /\.pdf$/, /404\.html$/, /[\\/]eggs-[\w-]+\.js$/, /[\\/]easter[\\/]/]
 const files = walk('dist').filter(f => !notFirstLoad.some(r => r.test(f)))
 const gz = f => gzipSync(readFileSync(f)).length
 const js = files.filter(f => f.endsWith('.js')).reduce((n, f) => n + gz(f), 0)

@@ -1,5 +1,6 @@
 import type { Profile } from '../data/types'
 import { esc } from './escape'
+import { dashEgg } from './eggs'
 
 export type Page = 'home' | 'about' | 'notfound'
 
@@ -64,7 +65,7 @@ ${renderBar(p, helmetSvg, 'home')}
   <div class="hero">
     <div class="id">
       <div class="id-text">
-        <p class="num">#${p.number}<span class="real-name">${esc(p.name)}</span></p>
+        <p class="num">#${p.number}<span class="real-name">${dashEgg(p.name)}</span></p>
         <h1 id="name" class="name">${esc(p.handle)}</h1>
         <p class="tagline">${esc(p.tagline)}</p>
       </div>

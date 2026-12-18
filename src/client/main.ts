@@ -3,6 +3,8 @@ import { initBar } from './bar'
 import { initCarousel } from './carousel'
 import { initCue } from './cue'
 import { initDemo } from './demo'
+import { armEggs } from './egg-hooks'
+import { printPitBoard } from './podium'
 import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
 import { initSelection } from './selection'
@@ -11,6 +13,7 @@ import { initToolbox } from './toolbox'
 
 // Visit counts in the Vercel dashboard: no cookies, no stored IPs.
 inject()
+printPitBoard()
 
 function start() {
   initBar(window, document.querySelector<HTMLElement>('[data-bar]'))
@@ -31,6 +34,7 @@ function start() {
   initGlide(document, { reduced: prefersReducedMotion() })
   initToolbox(document, { reduced: prefersReducedMotion() })
   initDemo(document, { inline: () => !matchMedia('(max-width: 699px)').matches })
+  armEggs(document, { reduced: prefersReducedMotion() })
   startTicker()
 
   // The helmet drive on load is CSS. If animations never tick (a paused or hidden view),

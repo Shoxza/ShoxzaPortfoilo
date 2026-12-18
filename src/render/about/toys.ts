@@ -47,7 +47,7 @@ function stubEnd(league: League): string {
 function tickets(a: About): string {
   const items = a.tickets
     .map(
-      t => `<li><button class="ticket" type="button" aria-pressed="false" style="--c1:${t.colors[0]};--c2:${t.colors[1]}">
+      t => `<li><button class="ticket" type="button" aria-pressed="false"${t.egg ? ` data-egg="${t.egg}"` : ''} style="--c1:${t.colors[0]};--c2:${t.colors[1]}">
         <span class="front"><span class="stub-text"><strong>${esc(t.team)}</strong>${t.fact ? `<span>${esc(t.fact)}</span>` : ''}</span>${
         t.logo
           ? `<img class="team-logo" src="${esc(t.logo.src)}" alt="" width="${t.logo.width}" height="${t.logo.height}" loading="lazy" decoding="async">`
@@ -73,7 +73,7 @@ function games(a: About): string {
   const rows = a.games
     .map(g => {
       const pic = g.image
-        ? `<img class="game-pic" src="${esc(g.image)}" alt="" width="48" height="48" loading="lazy" decoding="async">`
+        ? `<img class="game-pic" src="${esc(g.image)}" alt="" width="48" height="48" loading="lazy" decoding="async"${g.egg ? ` data-egg="${g.egg}"` : ''}>`
         : `<span class="game-pic game-pic--none" aria-hidden="true">${esc(initials(g.name))}</span>`
       return `<li class="game">${pic}<span class="game-text"><strong>${esc(g.name)}</strong><span class="genre">${esc(g.genre)}</span></span></li>`
     })

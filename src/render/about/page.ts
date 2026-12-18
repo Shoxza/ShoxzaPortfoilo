@@ -1,6 +1,7 @@
 import type { About } from '../../data/about'
 import type { Profile, Site } from '../../data/types'
 import { esc } from '../escape'
+import { dashEgg } from '../eggs'
 import { renderHeader } from '../header'
 import { renderTicker } from '../ticker'
 import { renderJourney } from './journey'
@@ -17,7 +18,7 @@ function renderDriverCard(a: About, p: Profile, today = new Date()): string {
   ]
   return `<section class="driver" aria-label="Driver">
   <dl>${rows
-    .map(([k, v]) => `<div><dt>${k}</dt><dd${k === 'Age' && a.born ? ` data-born="${esc(a.born)}"` : ''}>${esc(v)}</dd></div>`)
+    .map(([k, v]) => `<div><dt>${k}</dt><dd${k === 'Age' && a.born ? ` data-born="${esc(a.born)}"` : ''}>${k === 'Driver' ? dashEgg(v) : esc(v)}</dd></div>`)
     .join('')}</dl>
 </section>`
 }
@@ -32,7 +33,7 @@ export function renderAboutPage(a: About, site: Site, helmetSvg: string): string
       <p class="bio">${esc(a.bio)}</p>
       <p class="intro">${esc(a.intro)}</p>
     </div>
-    ${a.photo ? `<img class="portrait" src="${esc(a.photo.src)}" alt="${esc(a.photo.alt)}" width="${a.photo.width}" height="${a.photo.height}">` : ''}
+    ${a.photo ? `<img class="portrait" data-egg="me" src="${esc(a.photo.src)}" alt="${esc(a.photo.alt)}" width="${a.photo.width}" height="${a.photo.height}">` : ''}
   </section>
   ${renderJourney(a.stops, a.alsoOnTheWay)}
   ${renderDriverCard(a, site.profile)}

@@ -10,6 +10,8 @@ export interface Stop {
   status: 'driven' | 'next'
   /** An award: the turn gets a trophy on the map and in the list. */
   award?: boolean
+  /** The purple fastest-lap stopwatch, on the map and in the list: a little joke for the shortest job. */
+  fastestLap?: boolean
   /** Pin this turn to one of Spa's named corners. Turns without one are spaced evenly between. */
   corner?: SpaCorner
 }
@@ -24,6 +26,8 @@ export interface Ticket {
   colors: [string, string]
   /** Optional team logo (a file in public/sports/), drawn to suit the stub's colour. */
   logo?: { src: string; width: number; height: number }
+  /** A hidden easter egg on this ticket (client/eggs.ts). */
+  egg?: 'thunder'
 }
 
 /** A game on the "Games I'm playing" list. */
@@ -36,6 +40,8 @@ export interface Game {
    * square). Without one, the row shows the game's initials instead.
    */
   image?: string
+  /** A hidden easter egg on this game's picture (client/eggs.ts). */
+  egg?: 'league' | 'f1'
 }
 
 /** A photo (portrait, Piper's carousel): src, alt, pixel size, optional caption and link. */
@@ -82,7 +88,7 @@ export const about: About = {
     { id: 'darling', name: 'Darling', line: 'Web committee leader', year: '2026–27', status: 'driven' },
     { id: 'award', name: 'Marketer of the Year', line: 'Gjøvik Technology Racing.', year: '2026', status: 'driven', award: true },
     { id: 'assistant', name: 'NTNU', line: 'Student assistant in web coding and interactive design.', year: '2026', status: 'driven' },
-    { id: 'dyplink', name: 'Dyplink AS', line: 'Full-stack internship with a project from planning to MVP', year: 'Aug–Sep 2026', status: 'driven' },
+    { id: 'dyplink', name: 'Dyplink AS', line: 'Full-stack internship with a project from planning to MVP', year: 'Aug–Sep 2026', status: 'driven', fastestLap: true },
     { id: 'india', name: 'Goa, India', line: 'Bachelor thesis for Mjøsbil, working with Kilowott', year: 'Jan 2027', status: 'next', corner: 'Turn 18' },
     { id: 'unknown', name: '???', line: 'Who knows what is next', year: '', status: 'next', corner: 'Start/finish' },
   ],
@@ -111,6 +117,7 @@ export const about: About = {
       fact: '',
       colors: ['#007ac1', '#ef3b24'],
       logo: { src: '/sports/okc-thunder.svg', width: 247, height: 227 },
+      egg: 'thunder',
     },
     {
       team: 'Gjøvik Hockey',
@@ -138,12 +145,12 @@ export const about: About = {
   ],
   // Games I'm playing at the moment. Pictures live in public/games/ (square WebP, 144 x 144).
   games: [
-    { name: 'League of Legends', genre: 'MOBA', image: '/games/league-of-legends.webp' },
+    { name: 'League of Legends', genre: 'MOBA', image: '/games/league-of-legends.webp', egg: 'league' },
     { name: 'Counter-Strike 2', genre: 'FPS', image: '/games/counter-strike-2.webp' },
     { name: 'Barotrauma', genre: 'Co-op survival', image: '/games/barotrauma.webp' },
     { name: 'Football Manager 27', genre: 'Management', image: '/games/football-manager.webp' },
     { name: 'Beat Saber', genre: 'VR rhythm', image: '/games/beat-saber.webp' },
-    { name: 'F1 26', genre: 'Sim racing', image: '/games/f1-26.svg' },
+    { name: 'F1 26', genre: 'Sim racing', image: '/games/f1-26.svg', egg: 'f1' },
     { name: 'Assetto Corsa Competizione', genre: 'Sim racing', image: '/games/assetto-corsa-competizione.webp' },
     { name: 'Le Mans Ultimate', genre: 'Sim racing', image: '/games/le-mans-ultimate.webp' },
   ],

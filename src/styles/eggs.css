@@ -1,0 +1,142 @@
+/* Easter eggs (client/eggs.ts). Nothing here shows until someone finds one. */
+
+/* The hyphen in "Hughes-Tretnes". */
+.egg-dash.hit {
+  display: inline-block;
+  animation: egg-jolt 0.45s ease-out;
+}
+
+/* The toast it shouts. */
+.egg-toast {
+  position: fixed;
+  left: 50%;
+  top: calc(var(--bar-h, 60px) + 16px);
+  z-index: 1000;
+  translate: -50% 0;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border: 2px solid #161513;
+  border-radius: 6px;
+  background: var(--medium);
+  color: #161513;
+  font-weight: 900;
+  font-variation-settings: 'wdth' 110;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-align: center;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-12px) scale(0.9);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+.egg-toast.show {
+  opacity: 1;
+  transform: none;
+}
+
+/* The ice bird, flown by the Web Animations API. */
+.egg-bird {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  width: 120px;
+  height: 84px;
+  pointer-events: none;
+  filter: drop-shadow(0 0 12px #9fd8f6) drop-shadow(0 0 28px rgb(71 129 215 / 0.6));
+}
+.egg-bird svg {
+  width: 100%;
+  height: 100%;
+}
+.egg-wing {
+  transform-box: fill-box;
+  animation: egg-flap 0.28s ease-in-out infinite alternate;
+}
+.egg-wing--l {
+  transform-origin: right bottom;
+}
+.egg-wing--r {
+  transform-origin: left bottom;
+}
+
+/* 10 seconds of bright: a full-screen layer that brightens everything behind it, with frost
+   round the edges. (A filter on <html> isn't drawn by every browser; backdrop-filter is.) */
+.egg-frost {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  backdrop-filter: brightness(1.7) saturate(1.25);
+  -webkit-backdrop-filter: brightness(1.7) saturate(1.25);
+  box-shadow: inset 0 0 160px rgb(159 216 246 / 0.6);
+  background: radial-gradient(ellipse at 50% -10%, rgb(220 242 255 / 0.22), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+html.egg-bright .egg-frost {
+  opacity: 1;
+}
+
+/* The reaction picture. */
+.egg-pop {
+  padding: 0;
+  border: 3px solid var(--medium);
+  border-radius: 10px;
+  background: #000;
+  cursor: pointer;
+  box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
+}
+.egg-pop img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.egg-pop::backdrop {
+  background: rgb(0 0 0 / 0.55);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .egg-pop[open] {
+    animation: egg-pop 0.35s cubic-bezier(0.2, 1.6, 0.4, 1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .egg-dash.hit,
+  .egg-wing {
+    animation: none;
+  }
+  .egg-frost {
+    transition: none;
+  }
+}
+
+@keyframes egg-jolt {
+  20% {
+    transform: translateY(-6px) rotate(-20deg) scale(1.6);
+    color: var(--medium);
+  }
+  45% {
+    transform: translateX(4px) rotate(14deg);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+}
+@keyframes egg-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.35);
+  }
+}
+@keyframes egg-pop {
+  from {
+    transform: scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+}

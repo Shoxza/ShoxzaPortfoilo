@@ -274,3 +274,13 @@ test('a short bio sits under the greeting, before the intro to the lap', () => {
   expect(bio.textContent).toBe(about.bio)
   expect(bio.nextElementSibling?.classList.contains('intro')).toBe(true)
 })
+
+test('Dyplink gets the purple fastest-lap stopwatch, on the map and in the list (shortest job)', async () => {
+  const { renderJourney } = await import('../src/render/about/journey')
+  const { about } = await import('../src/data/about')
+  document.body.innerHTML = renderJourney(about.stops, about.alsoOnTheWay)
+  const btn = document.querySelector('[data-stop="dyplink"]')!
+  expect(btn.querySelector('.fastest-badge .stopwatch')).not.toBeNull()
+  expect(btn.getAttribute('aria-label')).toContain('fastest lap')
+  expect(document.querySelectorAll('.stopwatch')).toHaveLength(2)
+})

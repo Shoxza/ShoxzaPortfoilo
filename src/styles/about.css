@@ -157,6 +157,24 @@
   width: 12px;
   height: 12px;
 }
+.fastest-badge {
+  box-shadow: inset 0 0 0 1.5px #b44bd9;
+  color: #c77dff;
+}
+.award-badge .stopwatch {
+  width: 12px;
+  height: 12px;
+}
+/* Purple, like the fastest lap on a timing screen. */
+.stop-list .stopwatch,
+.stop-tip .stopwatch {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  color: #c77dff;
+}
 .stop-list .trophy {
   /* Inline beside the name (base.css makes svgs block). */
   display: inline-block;
