@@ -20,6 +20,9 @@ export type Visual =
   // Screenshots: one shows on its own, two or more become a carousel. Each can have a caption and
   // a link (href) that opens when the picture is clicked.
   | { kind: 'images'; images: Shot[] }
+  // A live demo: the poster shows first, and "Run the live demo" swaps in the real site, drawn at
+  // size (its desktop layout) and scaled down to fit. Without JS the button is a link to it.
+  | { kind: 'demo'; src: string; label: string; size: [number, number]; poster: Shot; note?: string }
   | null
 
 export interface Project {

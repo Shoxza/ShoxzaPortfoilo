@@ -28,33 +28,20 @@ export const site: Site = {
         'Stream Deck hotkeys for quick access',
         'Live timing dashboard for a second screen',
       ],
-      links: [],
-      // Screenshots taken 2026-11-18. The Live screen shows the dashboard's demo race (?demo).
+      links: [{ label: 'Live demo', href: 'https://race-assistant-eta.vercel.app/' }],
+      // The hosted demo: a made-up race that plays out, no game needed. Poster taken 2026-12-18.
       visual: {
-        kind: 'images',
-        images: [
-          {
-            src: '/projects/raceassistant-live.webp',
-            alt: 'The Live screen during a race at Silverstone: a large green delta of minus 0.176 seconds, sector and lap times, the cars ahead and behind, the pit plan, tyre temperatures and fuel',
-            width: 1200,
-            height: 575,
-            caption: 'Live timing for a second screen',
-          },
-          {
-            src: '/projects/raceassistant-telemetry.webp',
-            alt: 'The Laps page comparing two laps at Losail: time gap, speed and throttle and brake traces, with a debrief and the turns where time was lost',
-            width: 1200,
-            height: 577,
-            caption: 'Two laps compared, with a debrief of where the time went',
-          },
-          {
-            src: '/projects/raceassistant-settings.webp',
-            alt: 'The Settings page: radio verbosity, the driver name and switches for each kind of radio call',
-            width: 1200,
-            height: 573,
-            caption: 'Choose what the engineer talks about',
-          },
-        ],
+        kind: 'demo',
+        src: 'https://race-assistant-eta.vercel.app/',
+        label: 'RaceAssistant live demo',
+        size: [1600, 900],
+        poster: {
+          src: '/projects/raceassistant-demo.webp',
+          alt: 'The Live screen in the middle of a race: P7 with 42 minutes left, last lap 1:30.812, stint pace bars, tyre pressures, fuel for 9 laps, the running order and the radio log',
+          width: 1200,
+          height: 675,
+        },
+        note: 'A made-up race, no game connected. Press 16× to watch the pit stop play out.',
       },
     },
     {
@@ -184,11 +171,37 @@ export const site: Site = {
         'Matchmaking and tournaments',
         'ELO rating leaderboard',
         'Comments, JWT login and admin pages',
+        'Play as a guest or against the computer, no sign-up',
       ],
       role: 'Full-stack, team project',
-      links: [],
-      visual: null,
-      
+      links: [{ label: 'Play the demo', href: 'https://spanish-poker-dice.vercel.app/' }],
+      // Screenshots taken 2026-12-18 on the live site, playing the computer as a guest.
+      visual: {
+        kind: 'images',
+        images: [
+          {
+            src: '/projects/poker-dice-table.webp',
+            alt: 'A best of three match against the computer on a green felt table: five dice showing 7, 8, Q, 7 and J, the turn timer and the match details',
+            width: 1200,
+            height: 750,
+            caption: 'A quick match against the computer',
+          },
+          {
+            src: '/projects/poker-dice-lobby.webp',
+            alt: 'The lobby: open tables to join, games being played right now, the leaderboard and upcoming tournaments',
+            width: 1200,
+            height: 750,
+            caption: 'The lobby, with live games and open tables',
+          },
+          {
+            src: '/projects/poker-dice-leaderboard.webp',
+            alt: 'The leaderboard ranked by Elo, with weekly change, wins and losses, win rate and games played',
+            width: 1200,
+            height: 750,
+            caption: 'Elo leaderboard',
+          },
+        ],
+      },
     },
     {
       slug: 'gtr',

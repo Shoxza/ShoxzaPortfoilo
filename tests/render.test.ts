@@ -37,11 +37,23 @@ test('every project has an article with description, data band and role when set
   expect(text(doc.querySelector('#p-raceassistant .band'))).not.toMatch(/team project/)
 })
 
-test('RaceAssistant and Anti F1 Spoiler show screenshot carousels; Poker Dice has no visual', () => {
+test('RaceAssistant shows a live demo window; Anti F1 Spoiler and Poker Dice show carousels', () => {
   const doc = mount()
-  expect(doc.querySelectorAll('#p-raceassistant .visual .carousel img')).toHaveLength(3)
+  const demo = doc.querySelector<HTMLElement>('#p-raceassistant .visual .demo')!
+  expect(demo.dataset.demo).toBe('https://race-assistant-eta.vercel.app/')
+  expect(demo.querySelector('.demo-screen img')!.getAttribute('src')).toBe('/projects/raceassistant-demo.webp')
+  // Without JS the button is a plain link to the demo.
+  expect(demo.querySelector('a.demo-play')!.getAttribute('href')).toBe('https://race-assistant-eta.vercel.app/')
+  expect(text(demo.querySelector('.demo-url'))).toBe('race-assistant-eta.vercel.app')
+  expect(doc.querySelector('#p-raceassistant iframe')).toBeNull()
   expect(doc.querySelectorAll('#p-anti-f1-spoiler .visual .carousel img')).toHaveLength(3)
-  expect(doc.querySelector('#p-poker-dice .visual')).toBeNull()
+  const dice = [...doc.querySelectorAll('#p-poker-dice .visual .carousel img')]
+  expect(dice.map(i => i.getAttribute('src'))).toEqual([
+    '/projects/poker-dice-table.webp',
+    '/projects/poker-dice-lobby.webp',
+    '/projects/poker-dice-leaderboard.webp',
+  ])
+  expect(text(doc.querySelector('#p-poker-dice .links'))).toBe('Play the demo')
 })
 
 test('links section is omitted when links is empty, shown when present', () => {
@@ -271,6 +283,7 @@ test('project pictures: one shows on its own; two or more make a carousel; links
   ]
   s.projects[1].visual = { kind: 'images', images: [shots[0]] }
   s.projects[3].visual = { kind: 'images', images: shots }
+  s.projects[3].links = []
   const doc = mount(s)
   const one = doc.querySelector('#p-anti-f1-spoiler .visual')!
   expect(one.querySelector('.carousel')).toBeNull()

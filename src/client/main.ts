@@ -1,6 +1,7 @@
 import { inject } from '@vercel/analytics'
 import { initBar } from './bar'
 import { initCarousel } from './carousel'
+import { initDemo } from './demo'
 import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
 import { initSelection } from './selection'
@@ -25,6 +26,7 @@ function start() {
   })
   initCarousel(document, { reduced: prefersReducedMotion() })
   initGlide(document, { reduced: prefersReducedMotion() })
+  initDemo(document, { inline: () => !matchMedia('(max-width: 699px)').matches })
   startTicker()
 
   // The helmet drive on load is CSS. If animations never tick (a paused or hidden view),

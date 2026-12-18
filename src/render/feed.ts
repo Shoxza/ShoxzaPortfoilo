@@ -8,10 +8,32 @@ const lapTrace = `<svg class="lap-trace" viewBox="0 0 600 200" preserveAspectRat
   <polyline class="cur" fill="none" points="0,160 50,140 100,62 150,34 200,42 250,112 300,180 350,160 400,82 450,34 500,28 550,102 600,140"/>
 </svg>`
 
+const play = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>`
+
+function renderDemo(v: Extract<Visual, { kind: 'demo' }>): string {
+  const [w, h] = v.size
+  const src = esc(v.src)
+  const p = v.poster
+  return `<div class="visual visual--demo">
+    <div class="demo" data-demo="${src}" data-w="${w}" data-h="${h}" data-title="${esc(v.label)}">
+      <div class="demo-bar">
+        <span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="demo-url">${esc(new URL(v.src).hostname)}</span>
+        <a class="demo-open" href="${src}" target="_blank" rel="noopener">Open<span class="visually-hidden"> ${esc(v.label)} in a new tab</span></a>
+      </div>
+      <div class="demo-screen" style="aspect-ratio: ${w} / ${h}">
+        <img src="${esc(p.src)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">
+        <a class="demo-play" href="${src}" rel="noopener">${play}<span>Run the live demo</span></a>
+      </div>
+    </div>${v.note ? `\n    <p class="demo-note">${esc(v.note)}</p>` : ''}
+  </div>`
+}
+
 /** Screenshots open the project's main link, unless a screenshot has its own href. */
 function renderVisual(v: Visual, name: string, href?: string): string {
   if (!v) return ''
   if (v.kind === 'lap-trace') return `<div class="visual">${lapTrace}</div>`
+  if (v.kind === 'demo') return renderDemo(v)
   const shots = v.images.map(s => ({ ...s, href: s.href ?? href }))
   return `<div class="visual visual--shots">${renderCarousel(shots, `Screenshots of ${name}`)}</div>`
 }
