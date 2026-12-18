@@ -181,7 +181,7 @@ export const site: Site = {
         images: [
           {
             src: '/projects/poker-dice-table.webp',
-            alt: 'A best of three match against the computer on a green felt table: five dice showing 7, 8, Q, 7 and J, the turn timer and the match details',
+            alt: 'A best of three match against the computer on a green felt table: five dice rolled to three aces, an 8 and a jack, with the turn timer and the match details',
             width: 1200,
             height: 750,
             caption: 'A quick match against the computer',
