@@ -3,6 +3,7 @@ import { renderContact } from './contact'
 import { renderFeed } from './feed'
 import { renderHeader } from './header'
 import { renderTicker } from './ticker'
+import { renderToolbox } from './toolbox'
 import { renderTower, tyreSymbol } from './tower'
 
 /** Full body markup. Complete and readable without JavaScript. */
@@ -14,6 +15,7 @@ ${renderHeader(site.profile, helmetSvg, 'home')}
     ${renderTower(site)}
     ${renderFeed(site.projects)}
   </div>
+  ${renderToolbox(site)}
   ${renderContact(site.profile)}
 </main>
 ${renderTicker()}`

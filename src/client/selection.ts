@@ -49,9 +49,35 @@ function expand(el: HTMLElement) {
   a.addEventListener('cancel', done)
 }
 
+/** The drawer slides shut, the reverse of expand; `then` runs once it is closed. */
+function collapse(el: HTMLElement, then: () => void) {
+  if (typeof el.animate !== 'function') return then()
+  const cs = getComputedStyle(el)
+  const h = el.getBoundingClientRect().height
+  el.style.overflow = 'clip'
+  const a = el.animate(
+    [
+      { height: `${h}px`, paddingTop: cs.paddingTop, paddingBottom: cs.paddingBottom, opacity: 1 },
+      { height: '0px', paddingTop: '0px', paddingBottom: '0px', opacity: 0 },
+    ],
+    { duration: 260, easing: 'cubic-bezier(.4,0,.2,1)' },
+  )
+  let finished = false
+  const done = () => {
+    if (finished) return
+    finished = true
+    el.style.removeProperty('overflow')
+    then()
+  }
+  a.addEventListener('finish', done)
+  a.addEventListener('cancel', done)
+  // Animations don't tick in a hidden or paused view: close it anyway.
+  setTimeout(done, 400)
+}
+
 /**
  * Timing-tower selection: one project shown at a time. Desktop shows it in #feed;
- * on mobile the article moves into its own row (accordion).
+ * on mobile the article moves into its own row (accordion), and tapping the open row again closes it.
  */
 export function initSelection(root: Document, opts: SelectionOptions) {
   const rows = [...root.querySelectorAll<HTMLButtonElement>('button.run')]
@@ -61,6 +87,8 @@ export function initSelection(root: Document, opts: SelectionOptions) {
   const articles = new Map(slugs.map(s => [s, root.getElementById(`p-${s}`)!]))
   const article = (s: string) => articles.get(s)!
   let current = ''
+  /** Mobile only: the current project's drawer has been tapped shut. */
+  let closed = false
 
   const place = () => {
     if (opts.mobileQuery.matches) {
@@ -73,6 +101,7 @@ export function initSelection(root: Document, opts: SelectionOptions) {
 
   const show = (slug: string) => {
     current = slug
+    closed = false
     for (const r of rows) {
       if (r.dataset.slug === slug) r.setAttribute('aria-current', 'true')
       else r.removeAttribute('aria-current')
@@ -81,9 +110,21 @@ export function initSelection(root: Document, opts: SelectionOptions) {
     place()
   }
 
+  /** Mobile: shut the open drawer. The row stays put; nothing is selected until a row is tapped. */
+  const close = () => {
+    closed = true
+    rows[slugs.indexOf(current)].removeAttribute('aria-current')
+    const el = article(current)
+    if (opts.reduced) el.hidden = true
+    else collapse(el, () => (el.hidden = closed))
+  }
+
   const select = (slug: string) => {
-    if (slug === current) return
     const mobile = opts.mobileQuery.matches
+    if (slug === current && !closed) {
+      if (mobile) close()
+      return
+    }
     const row = rows[slugs.indexOf(slug)]
     const before = mobile ? row.getBoundingClientRect().top : 0
     show(slug)
@@ -120,8 +161,30 @@ export function initSelection(root: Document, opts: SelectionOptions) {
       opts.onChange?.(h)
     }
   })
-  opts.mobileQuery.addEventListener('change', place)
+  opts.mobileQuery.addEventListener('change', () => {
+    // The desktop feed always shows a project, so a drawer shut on mobile opens again there.
+    if (closed && !opts.mobileQuery.matches) show(current)
+    else place()
+  })
+
+  /**
+   * Open a project from elsewhere on the page (the toolbox's project links) and bring it into view:
+   * its row and drawer on mobile, the board on desktop. Never closes it, unlike tapping its row.
+   */
+  const open = (slug: string) => {
+    if (!slugs.includes(slug)) return
+    if (slug !== current || closed) select(slug)
+    const target = opts.mobileQuery.matches ? rows[slugs.indexOf(slug)] : root.querySelector<HTMLElement>('.board')
+    target?.scrollIntoView({ block: 'start', behavior: opts.reduced ? 'auto' : 'smooth' })
+    rows[slugs.indexOf(slug)].focus({ preventScroll: true })
+  }
+  root.querySelectorAll<HTMLAnchorElement>('a[data-open]').forEach(a =>
+    a.addEventListener('click', e => {
+      e.preventDefault()
+      open(a.dataset.open!)
+    }),
+  )
 
   show(slugFromHash(location.hash, slugs))
-  return { select, current: () => current }
+  return { select, open, current: () => current }
 }

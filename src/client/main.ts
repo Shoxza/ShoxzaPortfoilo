@@ -6,6 +6,7 @@ import { initGlide } from './glide'
 import { prefersReducedMotion, stepText } from './motion'
 import { initSelection } from './selection'
 import { startTicker } from './ticker/start'
+import { initToolbox } from './toolbox'
 
 // Visit counts in the Vercel dashboard: no cookies, no stored IPs.
 inject()
@@ -26,6 +27,7 @@ function start() {
   })
   initCarousel(document, { reduced: prefersReducedMotion() })
   initGlide(document, { reduced: prefersReducedMotion() })
+  initToolbox(document, { reduced: prefersReducedMotion() })
   initDemo(document, { inline: () => !matchMedia('(max-width: 699px)').matches })
   startTicker()
 

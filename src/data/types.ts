@@ -51,6 +51,8 @@ export interface CrewRole {
 
 export interface Profile {
   handle: 'Shoxza'
+  /** Full name, shown beside the number in the hero. */
+  name: string
   number: 26
   tagline: string
   location: string

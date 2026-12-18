@@ -5,8 +5,9 @@ import type { Site } from './types'
 export const site: Site = {
   profile: {
     handle: 'Shoxza',
+    name: 'Ben Hughes-Tretnes',
     number: 26,
-    tagline: 'Web developer studying at NTNU Gjøvik',
+    tagline: 'Web development student at NTNU Gjøvik',
     location: 'NTNU Gjøvik, Norway',
     email: 'benjaminhughes19@hotmail.com',
     linkedin: 'https://www.linkedin.com/in/ben-hughes-tretnes-163a77387/',
@@ -92,7 +93,7 @@ export const site: Site = {
       name: 'HCAI Lab website',
       kind: 'school',
       year: 2026,
-      stack: ['React', 'Node', 'Express'],
+      stack: ['React', 'Node', 'Express', 'MongoDB'],
       description:
         "A full-stack website for the HCAI lab at NTNU Gjøvik. It shows the lab's news, equipment and events, student portfolios, and the publications of the professors connected to the lab.",
       features: [

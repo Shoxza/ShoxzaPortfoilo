@@ -1,3 +1,4 @@
+import { collectSkills, renderToolbox } from '../src/render/toolbox'
 import { site } from '../src/data/site'
 import { PENDING, type Site } from '../src/data/types'
 import { renderPage } from '../src/render/page'
@@ -136,7 +137,8 @@ test('hero shows the location and #26 (no job title) from the profile', () => {
   expect(doc.querySelector('h1#name')?.hasAttribute('style')).toBe(false)
   expect(doc.querySelector('.who .title')).toBeNull()
   expect(text(doc.querySelector('.who .where'))).toBe(site.profile.location)
-  expect(text(doc.querySelector('.num'))).toBe('#26')
+  expect(text(doc.querySelector('.num'))).toBe('#26Ben Hughes-Tretnes')
+  expect(text(doc.querySelector('.num .real-name'))).toBe(site.profile.name)
   expect(doc.querySelector('.top #helmet')).not.toBeNull()
 })
 
@@ -295,4 +297,35 @@ test('project pictures: one shows on its own; two or more make a carousel; links
   expect(text(many.querySelector('.count'))).toBe('1 / 2')
   expect(text(many.querySelector('figcaption'))).toBe('The admin view')
   expect(many.querySelectorAll('a.shot-link')).toHaveLength(1)
+})
+
+test('toolbox: skills come from the project stacks, most-used first, with display names', () => {
+  const skills = collectSkills(site)
+  const mongo = skills.find(s => s.name === 'MongoDB')!
+  expect(mongo.projects.map(p => p.slug)).toEqual(['hcai-lab', 'poker-dice'])
+  expect(skills.some(s => s.name === 'JavaScript')).toBe(true)
+  expect(skills.some(s => s.name === 'JS')).toBe(false)
+  for (let i = 1; i < skills.length; i++) expect(skills[i - 1].projects.length).toBeGreaterThanOrEqual(skills[i].projects.length)
+  const doc = new DOMParser().parseFromString(renderToolbox(site), 'text/html')
+  expect(doc.querySelectorAll('#toolbox li.tool')).toHaveLength(skills.length)
+  // Logos are decorative: the skill's name is right beside each one.
+  expect([...doc.querySelectorAll('svg.tool-logo')].every(s => s.getAttribute('aria-hidden') === 'true')).toBe(true)
+})
+
+test('toolbox: a tool chest of native <details> drawers, the first one open, each tool with its project count', () => {
+  const doc = new DOMParser().parseFromString(renderToolbox(site), 'text/html')
+  const drawers = [...doc.querySelectorAll<HTMLDetailsElement>('#toolbox details.drawer')]
+  expect(drawers.map(d => d.querySelector('summary .plate')!.textContent)).toEqual(['Frontend', 'Backend', 'Other skills'])
+  expect(drawers.map(d => d.hasAttribute('open'))).toEqual([true, false, false])
+  expect(doc.querySelector('#toolbox h2')!.textContent).toBe('My Toolbox')
+  expect(doc.querySelector('.chest-badge')!.textContent).toBe(`${site.profile.name} #${site.profile.number}`)
+  // Other skills: Sanity (from a project, so counted) and tools outside the projects, with a note and no count.
+  const other = [...drawers[2].querySelectorAll('.tool-name')].map(n => n.textContent)
+  expect(other).toEqual(['Sanity', 'Figma', 'Photoshop', 'Illustrator', 'InDesign', 'Premiere Pro'])
+  const figma = drawers[2].querySelectorAll('li.tool')[1]
+  expect(figma.querySelector('.tool-count')).toBeNull()
+  expect(figma.querySelector('.tool-where')!.textContent).toBe('Design and prototyping')
+  const react = [...doc.querySelectorAll('li.tool')].find(t => t.querySelector('.tool-name')!.textContent === 'React')!
+  expect(react.querySelector('.tool-count')!.textContent).toBe('Used in 3 projects3')
+  expect(react.querySelectorAll('a[data-open]')).toHaveLength(3)
 })

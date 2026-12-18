@@ -157,3 +157,55 @@ test('desktop: selecting never scrolls the page', () => {
   row('poker-dice').click()
   expect(scrollTo).not.toHaveBeenCalled()
 })
+
+test('mobile: tapping the open row again closes its drawer; tapping it once more opens it', () => {
+  const { sel } = setup('', true)
+  row('raceassistant').click()
+  expect(visible()).toEqual([])
+  expect(row('raceassistant').hasAttribute('aria-current')).toBe(false)
+  expect(sel.current()).toBe('raceassistant')
+  row('raceassistant').click()
+  expect(visible()).toEqual(['raceassistant'])
+  expect(row('raceassistant').getAttribute('aria-current')).toBe('true')
+})
+
+test('desktop: clicking the selected row does not close it', () => {
+  setup('', false)
+  row('raceassistant').click()
+  expect(visible()).toEqual(['raceassistant'])
+})
+
+test('a drawer shut on mobile shows again in the desktop feed', () => {
+  const { mq } = setup('', true)
+  row('raceassistant').click()
+  mq.set(false)
+  expect(visible()).toEqual(['raceassistant'])
+  expect(document.getElementById('p-raceassistant')!.parentElement!.id).toBe('feed')
+})
+
+test('toolbox: a project link opens that project and scrolls to it, and never closes it', () => {
+  for (const mobile of [false, true]) {
+    setup('', mobile)
+    const into = vi.fn()
+    Element.prototype.scrollIntoView = into
+    const link = document.querySelector<HTMLAnchorElement>('#toolbox a[data-open="poker-dice"]')!
+    expect(link.getAttribute('href')).toBe('#p-poker-dice')
+    link.click()
+    expect(visible()).toEqual(['poker-dice'])
+    link.click()
+    expect(visible()).toEqual(['poker-dice'])
+    expect(into).toHaveBeenCalled()
+  }
+})
+
+test('toolbox drawers: open and shut on click (at once with reduced motion)', async () => {
+  const { initToolbox } = await import('../src/client/toolbox')
+  setup('', false)
+  initToolbox(document, { reduced: true })
+  const back = [...document.querySelectorAll<HTMLDetailsElement>('#toolbox details.drawer')][1]
+  expect(back.open).toBe(false)
+  back.querySelector('summary')!.click()
+  expect(back.open).toBe(true)
+  back.querySelector('summary')!.click()
+  expect(back.open).toBe(false)
+})

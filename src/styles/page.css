@@ -159,6 +159,19 @@ main,
   text-shadow: var(--glow-sm);
   margin-bottom: 10px;
 }
+/* Full name beside the number, like the name strip on a driver card. */
+.real-name {
+  margin-left: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--blue-text);
+  color: var(--dust);
+  text-shadow: none;
+  text-transform: uppercase;
+  font-size: 0.82em;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 110;
+  letter-spacing: 0.04em;
+}
 
 .name {
   font-size: clamp(56px, 9.5vw, 136px);
@@ -702,6 +715,214 @@ main,
   font-weight: 600;
 }
 
+/* ---------- toolbox: the skills in the projects' stacks ---------- */
+.toolbox {
+  padding: 56px 0 0;
+}
+.toolbox h2 {
+  font-size: clamp(32px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variation-settings: 'wdth' 118;
+}
+.toolbox-intro {
+  margin: 6px 0 20px;
+  color: var(--sand);
+  font-size: 17px;
+}
+/* The chest: a dark cabinet holding the drawers. */
+.chest {
+  padding: 14px;
+  border-radius: 16px;
+  background: #121110;
+  box-shadow: inset 0 0 0 1px #2b2a27;
+}
+.chest-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 10px 4px;
+  font-size: 13px;
+  color: var(--dust);
+}
+.chest-badge {
+  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-variation-settings: 'wdth' 120;
+  color: var(--chalk);
+}
+.chest-badge b {
+  color: var(--blue-text);
+}
+.drawer {
+  margin-top: 10px;
+}
+/* The drawer front: a steel face with a label plate and a handle that lights up in the blue. */
+.drawer-front {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: auto minmax(40px, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: 10px;
+  list-style: none;
+  cursor: pointer;
+  background: linear-gradient(180deg, #2a2926 0%, var(--kerb) 18%, #201f1c 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 3px 0 #0c0b0a;
+}
+.drawer-front::-webkit-details-marker {
+  display: none;
+}
+.drawer-front:active {
+  transform: translateY(1px);
+}
+.drawer-front:hover {
+  background: linear-gradient(180deg, #2f2e2a 0%, #292825 18%, #22211e 100%);
+}
+.drawer-front:focus-visible {
+  outline-offset: 3px;
+}
+.plate {
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variation-settings: 'wdth' 120;
+  background: #121110;
+  box-shadow: inset 0 0 0 1px #3a3935;
+}
+.handle {
+  height: 8px;
+  margin: 0 12%;
+  border-radius: 4px;
+  background: #3a3935;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: background-color 0.25s, box-shadow 0.25s;
+}
+.drawer[open] .handle,
+.drawer-front:hover .handle {
+  background: var(--blue);
+  box-shadow: var(--glow-sm);
+}
+/* Opening: the handle flashes, like a light coming on. */
+.drawer[open] .handle {
+  animation: handle-on 0.6s ease-out;
+}
+@keyframes handle-on {
+  0% {
+    box-shadow: 0 0 0 rgba(71, 129, 215, 0);
+  }
+  35% {
+    box-shadow: var(--glow-lg);
+  }
+}
+.drawer-count {
+  font-size: 13px;
+  color: var(--dust);
+}
+/* The foam tray inside, each tool sunk into its own cutout. */
+.foam {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
+  margin: -6px 8px 0;
+  padding: 22px 16px 16px;
+  border-radius: 0 0 10px 10px;
+  background: #0f0e0d;
+  box-shadow: inset 0 8px 14px rgba(0, 0, 0, 0.6);
+}
+.tool {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+  padding: 12px 34px 12px 14px;
+  border-radius: 10px;
+  background: #181715;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), inset 0 0 0 1px #24231f;
+}
+.tool-text {
+  display: flex;
+  flex-direction: column;
+}
+.tool-name {
+  font-size: 16px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 110;
+}
+.tool-where {
+  font-size: 13px;
+  color: var(--dust);
+}
+/* Each project name opens that project up in the tower. */
+.tool-where a {
+  color: var(--sand);
+  text-decoration: underline 1px rgba(154, 149, 140, 0.45);
+  text-underline-offset: 3px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+.tool-where a:hover {
+  color: var(--chalk);
+  text-decoration-color: var(--blue);
+}
+/* Logo in the text colour, dimmed; the brand colour when the tool is hovered. */
+.tool-logo {
+  width: 28px;
+  height: 28px;
+  color: var(--chalk);
+  fill: currentColor;
+  opacity: 0.8;
+  transform: scale(var(--logo-scale, 1));
+  transition: color 0.2s, opacity 0.2s, transform 0.25s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.tool:hover .tool-logo {
+  color: var(--brand, var(--chalk));
+  opacity: 1;
+  transform: scale(calc(var(--logo-scale, 1) * 1.08));
+}
+/* Opening a drawer: the tools rise out of the foam one after another. Closing: they sink back. */
+.drawer[open] .tool {
+  animation: tool-in 0.45s cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 60ms);
+}
+@keyframes tool-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+.drawer.closing .tool {
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.18s, transform 0.18s;
+}
+/* How many projects: a small blue tab in the cutout's corner, like the year tabs. */
+.tool-count {
+  position: absolute;
+  top: 10px;
+  right: 0;
+  padding: 2px 9px 2px 8px;
+  border-radius: 4px 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variation-settings: 'wdth' 115;
+  background: rgba(71, 129, 215, 0.18);
+  box-shadow: inset -3px 0 0 var(--blue);
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer[open] .tool,
+  .drawer[open] .handle {
+    animation: none;
+  }
+}
+
 /* ---------- contact ---------- */
 .contact {
   padding: 56px 0 48px;
@@ -863,6 +1084,25 @@ main,
     grid-template-columns: 48px minmax(0, 1fr) auto;
     gap: 10px;
     padding: 12px 0 12px 16px;
+  }
+  .chest {
+    padding: 10px;
+  }
+  .drawer-front {
+    grid-template-columns: auto minmax(20px, 1fr) auto;
+    gap: 10px;
+    padding: 16px 12px;
+  }
+  .plate {
+    white-space: nowrap;
+    letter-spacing: 0.03em;
+  }
+  .handle {
+    margin: 0;
+  }
+  .foam {
+    margin: -6px 4px 0;
+    padding: 18px 10px 10px;
   }
   .crew-role .logo {
     max-width: 48px;
