@@ -643,7 +643,8 @@
 /* Every frame in a carousel is the same shape; a picture of another shape shows whole, not cropped.
    Piper's frames are square, project screenshots 16:10. */
 .slide img,
-.single img {
+.single img,
+.clip video {
   display: block;
   width: 100%;
   height: auto;
@@ -655,6 +656,15 @@
 .carousel--square .slide img,
 .carousel--square.single img {
   aspect-ratio: 1;
+}
+/* Phone screenshots: a higher frame, so they are big enough to read. */
+.carousel--tall :is(img, video) {
+  aspect-ratio: auto;
+  height: min(620px, 78vh);
+}
+/* A video's poster with the play button on it, then the video itself. */
+.clip {
+  position: relative;
 }
 .slide figcaption,
 .single figcaption {

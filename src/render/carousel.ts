@@ -11,11 +11,19 @@ export interface Shot {
   caption?: string
   /** Optional link: clicking the picture opens it (a live site, a repo, a bigger version). */
   href?: string
+  /** Optional video file: the picture is its poster, and "Play the video" loads it (client/clip.ts). */
+  video?: string
 }
+
+export const playIcon = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>`
 
 function figure(s: Shot): string {
   const img = `<img src="${esc(s.src)}" alt="${esc(s.alt)}" width="${s.width}" height="${s.height}" loading="lazy" decoding="async">`
-  const pic = s.href ? `<a class="shot-link" href="${esc(s.href)}" rel="noopener">${img}</a>` : img
+  const pic = s.video
+    ? // Without JS the button is a plain link to the file.
+      `<div class="clip">${img}<a class="demo-play" href="${esc(s.video)}">${playIcon}<span>Play the video</span></a></div>`
+    : s.href ? `<a class="shot-link" href="${esc(s.href)}" rel="noopener">${img}</a>`
+      : img
   return `<figure>${pic}${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ''}</figure>`
 }
 

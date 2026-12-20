@@ -1,5 +1,5 @@
 import { type Link, type Project, type Visual } from '../data/types'
-import { renderCarousel } from './carousel'
+import { playIcon, renderCarousel } from './carousel'
 import { esc } from './escape'
 import { kindLabel, projectYear } from './tower'
 
@@ -7,8 +7,6 @@ const lapTrace = `<svg class="lap-trace" viewBox="0 0 600 200" preserveAspectRat
   <polyline class="ref" fill="none" points="0,166 50,146 100,76 150,46 200,52 250,122 300,188 350,170 400,96 450,46 500,38 550,114 600,150"/>
   <polyline class="cur" fill="none" points="0,160 50,140 100,62 150,34 200,42 250,112 300,180 350,160 400,82 450,34 500,28 550,102 600,140"/>
 </svg>`
-
-const play = `<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6l7.6-4.8z" fill="currentColor"/></svg>`
 
 function renderDemo(v: Extract<Visual, { kind: 'demo' }>): string {
   const [w, h] = v.size
@@ -23,7 +21,7 @@ function renderDemo(v: Extract<Visual, { kind: 'demo' }>): string {
       </div>
       <div class="demo-screen" style="aspect-ratio: ${w} / ${h}">
         <img src="${esc(p.src)}" alt="${esc(p.alt)}" width="${p.width}" height="${p.height}" loading="lazy" decoding="async">
-        <a class="demo-play" href="${src}" rel="noopener">${play}<span>Run the live demo</span></a>
+        <a class="demo-play" href="${src}" rel="noopener">${playIcon}<span>Run the live demo</span></a>
       </div>
     </div>${v.note ? `\n    <p class="demo-note">${esc(v.note)}</p>` : ''}
   </div>`
@@ -35,7 +33,7 @@ function renderVisual(v: Visual, name: string, href?: string): string {
   if (v.kind === 'lap-trace') return `<div class="visual">${lapTrace}</div>`
   if (v.kind === 'demo') return renderDemo(v)
   const shots = v.images.map(s => ({ ...s, href: s.href ?? href }))
-  return `<div class="visual visual--shots">${renderCarousel(shots, `Screenshots of ${name}`)}</div>`
+  return `<div class="visual visual--shots">${renderCarousel(shots, `Screenshots of ${name}`, v.tall ? 'carousel--tall' : '')}</div>`
 }
 
 const arrow = `<svg class="title-arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`

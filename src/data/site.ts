@@ -1,22 +1,25 @@
-import type { Site } from './types'
+import type { Profile, Site } from './types'
 
 // Site content: profile, projects and voluntary work (crew).
 // Anything still PENDING blocks launch (see launch.ts).
+// On its own so the ticker's script can use it without shipping all the project text too.
+export const profile: Profile = {
+  handle: 'Shoxza',
+  name: 'Ben Hughes-Tretnes',
+  number: 26,
+  tagline: 'Web development student at NTNU Gjøvik',
+  pitch: 'I build websites and web apps from the first plan to launch, mostly with React, Node and TypeScript.',
+  location: 'Gjøvik, Norway',
+  contactNote: 'Get in touch about work, a project, or just to talk F1.',
+  email: 'benjaminhughes19@hotmail.com',
+  cv: '/Ben-Hughes-Tretnes-CV.pdf',
+  linkedin: 'https://www.linkedin.com/in/ben-hughes-tretnes-163a77387/',
+  github: 'https://github.com/Shoxza',
+  discordId: '250990757962448897',
+}
+
 export const site: Site = {
-  profile: {
-    handle: 'Shoxza',
-    name: 'Ben Hughes-Tretnes',
-    number: 26,
-    tagline: 'Web development student at NTNU Gjøvik',
-    pitch: 'I build websites and web apps from the first plan to launch, mostly with React, Node and TypeScript.',
-    location: 'Gjøvik, Norway',
-    contactNote: 'Get in touch about work, a project, or just to talk F1.',
-    email: 'benjaminhughes19@hotmail.com',
-    cv: '/Ben-Hughes-Tretnes-CV.pdf',
-    linkedin: 'https://www.linkedin.com/in/ben-hughes-tretnes-163a77387/',
-    github: 'https://github.com/Shoxza',
-    discordId: '250990757962448897',
-  },
+  profile,
   projects: [
     {
       slug: 'raceassistant',
@@ -203,6 +206,52 @@ export const site: Site = {
             width: 1200,
             height: 750,
             caption: 'Elo leaderboard',
+          },
+        ],
+      },
+    },
+    {
+      slug: 'ruff-rest',
+      name: 'Ruff Rest',
+      kind: 'school',
+      year: 2026,
+      stack: ['TypeScript', 'React Native', 'Node', 'Express', 'SQLite', 'MQTT'],
+      description:
+        "A harness and phone app for training dogs to be home alone. The harness measures movement, so you can see when your dog is calm or restless while you're away.",
+      features: [
+        'Live graph of calm and restless time during a training session',
+        'Movement data sent from the harness to a Raspberry Pi over MQTT',
+        'A report after each session, with a tip for the next one',
+        'Alerts when the dog is restless or the harness goes offline',
+      ],
+      role: 'React Native app, team project',
+      links: [{ label: 'Code on GitHub', href: 'https://github.com/iselinch/ruff-rest' }],
+      // Video and live view from iselinchantelle.no (a teammate), 2026-12-20; the graph is a still from the video.
+      visual: {
+        kind: 'images',
+        tall: true,
+        images: [
+          {
+            src: '/projects/ruff-rest-session-poster.webp',
+            video: '/projects/ruff-rest-session.mp4',
+            alt: 'The Ruff Rest app during a training session: a live graph that shows when the dog is calm and when it is restless',
+            width: 540,
+            height: 1204,
+            caption: 'A training session in the app, sped up',
+          },
+          {
+            src: '/projects/ruff-rest-graph.webp',
+            alt: 'The session graph: calm for 4 seconds, then a restless stretch, then calm again for 11 seconds, the longest so far',
+            width: 540,
+            height: 1205,
+            caption: 'Calm, then restless, then calm again',
+          },
+          {
+            src: '/projects/ruff-rest-live.webp',
+            alt: 'The web live view: the dog is restless right now, with a graph of its movement over the last five minutes',
+            width: 800,
+            height: 1054,
+            caption: 'The live view of the movement data on the web',
           },
         ],
       },

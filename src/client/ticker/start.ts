@@ -1,4 +1,4 @@
-import { site } from '../../data/site'
+import { profile } from '../../data/site'
 import { PENDING } from '../../data/types'
 import { stepText } from '../motion'
 import { connectLanyard } from './lanyard'
@@ -14,7 +14,7 @@ export function startTicker(): void {
   tick()
   setInterval(tick, 30_000)
 
-  const id = site.profile.discordId
+  const id = profile.discordId
   if (id === PENDING) {
     renderTickerState(document, toTickerState(null))
     return

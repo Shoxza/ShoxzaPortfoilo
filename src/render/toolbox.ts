@@ -4,11 +4,13 @@ import {
   siHtml5,
   siJavascript,
   siMongodb,
+  siMqtt,
   siNodedotjs,
   siPhp,
   siReact,
   siSanity,
   siSass,
+  siSqlite,
   siSvelte,
   siTypescript,
 } from 'simple-icons'
@@ -32,6 +34,7 @@ const tile = (letters: string) =>
 /** Logos from Simple Icons (CC0) unless noted, drawn in the text colour; the brand colour shows on hover. */
 const logos: Record<string, Logo> = {
   React: { svg: path(siReact.path), hover: `#${siReact.hex}` },
+  'React Native': { svg: path(siReact.path), hover: `#${siReact.hex}` },
   TypeScript: { svg: path(siTypescript.path), hover: `#${siTypescript.hex}` },
   Svelte: { svg: path(siSvelte.path), hover: `#${siSvelte.hex}` },
   HTML: { svg: path(siHtml5.path), hover: `#${siHtml5.hex}` },
@@ -41,6 +44,9 @@ const logos: Record<string, Logo> = {
   // Express and Sanity are near-black: a light hover instead.
   Express: { svg: path(siExpress.path), hover: 'var(--chalk)' },
   MongoDB: { svg: path(siMongodb.path), hover: `#${siMongodb.hex}` },
+  // SQLite and MQTT are too dark for the panel: lighter versions of their colours.
+  SQLite: { svg: path(siSqlite.path), hover: '#4fb3e0' },
+  MQTT: { svg: path(siMqtt.path), hover: '#c964c9' },
   PHP: { svg: path(siPhp.path), hover: `#${siPhp.hex}`, scale: 1.25 },
   Sanity: { svg: path(siSanity.path), hover: '#f03e2f' },
   Figma: { svg: path(siFigma.path), hover: `#${siFigma.hex}` },
@@ -74,8 +80,8 @@ const extras: { name: string; note: string }[] = [
 
 /** One drawer per group, in this order. A skill not listed here lands in the last drawer. */
 const groups: { title: string; skills: string[] }[] = [
-  { title: 'Frontend', skills: ['React', 'TypeScript', 'Svelte', 'HTML', 'SCSS', 'JavaScript', 'Browser extensions'] },
-  { title: 'Backend', skills: ['Node', 'Express', 'MongoDB', 'PHP'] },
+  { title: 'Frontend', skills: ['React', 'React Native', 'TypeScript', 'Svelte', 'HTML', 'SCSS', 'JavaScript', 'Browser extensions'] },
+  { title: 'Backend', skills: ['Node', 'Express', 'MongoDB', 'SQLite', 'MQTT', 'PHP'] },
   { title: 'Other skills', skills: [] },
 ]
 

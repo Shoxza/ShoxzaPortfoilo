@@ -1,6 +1,7 @@
 import { inject } from '@vercel/analytics'
 import { initBar } from './bar'
 import { initCarousel } from './carousel'
+import { initClips } from './clip'
 import { initCue } from './cue'
 import { initDemo } from './demo'
 import { armEggs } from './egg-hooks'
@@ -31,6 +32,7 @@ function start() {
     },
   })
   initCarousel(document, { reduced: prefersReducedMotion() })
+  initClips(document)
   initGlide(document, { reduced: prefersReducedMotion() })
   initToolbox(document, { reduced: prefersReducedMotion() })
   initDemo(document, { inline: () => !matchMedia('(max-width: 699px)').matches })

@@ -18,8 +18,9 @@ export type Link = string | { label: string; href: string }
 export type Visual =
   | { kind: 'lap-trace' }
   // Screenshots: one shows on its own, two or more become a carousel. Each can have a caption and
-  // a link (href) that opens when the picture is clicked.
-  | { kind: 'images'; images: Shot[] }
+  // a link (href) that opens when the picture is clicked, or a video that loads when it is played.
+  // tall: a higher frame, for phone screenshots.
+  | { kind: 'images'; images: Shot[]; tall?: boolean }
   // A live demo: the poster shows first, and "Run the live demo" swaps in the real site, drawn at
   // size (its desktop layout) and scaled down to fit. Without JS the button is a link to it.
   | { kind: 'demo'; src: string; label: string; size: [number, number]; poster: Shot; note?: string }
