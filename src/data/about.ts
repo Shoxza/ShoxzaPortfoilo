@@ -71,23 +71,23 @@ export interface About {
 
 export const about: About = {
   greeting: "Hi, I'm Ben",
-  bio: "I'm a web development student at NTNU Gjøvik. I'm Irish and have been living in Norway since 2009. I build websites for Gjøvik Technology Racing and lead the web committee at Darling, and in my spare time I love to play video games watch sports and build things.",
+  bio: "I'm a web development student at NTNU Gjøvik. I'm Irish and have been living in Norway since 2009. I build websites for Gjøvik Technology Racing and lead the web committee at Darling, and in my spare time I love to play video games, watch sports and build things.",
   intro:
     "Here's how I got here, laid out as a lap of Spa. Each corner is a stop along the way.",
-  photo: { src: '/about/ben.webp', alt: 'Ben in an NTNU hoodie with the Darling logo on the sleeve', width: 440, height: 440 },
+  photo: { src: '/about/ben.webp', alt: 'Ben in a maroon hoodie, smiling at the camera', width: 440, height: 440 },
   name: 'Ben Hughes-Tretnes',
   born: '2003-02-19',
   // The lap of Spa, in order. A turn with `corner` sits on that corner; the rest are spaced between.
   stops: [
     { id: 'ni', name: 'Ireland', line: 'Where I am from', year: '', status: 'driven', corner: 'La Source' },
     { id: 'vestnes', name: 'Vestnes', line: 'When I first moved to Norway', year: '2009', status: 'driven' },
-    { id: 'apprentice', name: 'IT apprenticeship', line: 'Apprentice and trade certificate at Romsdal VGS.', year: '2021–23', status: 'driven', corner: 'Eau Rouge' },
+    { id: 'apprentice', name: 'IT apprenticeship', line: 'Apprentice and trade certificate at Romsdal VGS', year: '2021–23', status: 'driven', corner: 'Eau Rouge' },
     { id: 'ntnu', name: 'NTNU Gjøvik', line: 'Bachelor in web development', year: '2024–27', status: 'driven', corner: 'Les Combes' },
-    { id: 'gtr', name: 'Gjøvik Technology Racing', line: 'Web developer.', year: '2025–', status: 'driven' },
+    { id: 'gtr', name: 'Gjøvik Technology Racing', line: 'Web developer', year: '2025–', status: 'driven' },
     { id: 'berlin', name: 'Berlin', line: 'Study visit with my class', year: '2025', status: 'driven' },
     { id: 'darling', name: 'Darling', line: 'Web committee leader', year: '2026–27', status: 'driven' },
-    { id: 'award', name: 'Marketer of the Year', line: 'Gjøvik Technology Racing.', year: '2026', status: 'driven', award: true },
-    { id: 'assistant', name: 'NTNU', line: 'Student assistant in web coding and interactive design.', year: '2026', status: 'driven' },
+    { id: 'award', name: 'Marketer of the Year', line: 'Gjøvik Technology Racing', year: '2026', status: 'driven', award: true },
+    { id: 'assistant', name: 'NTNU', line: 'Student assistant in web coding and interactive design', year: '2026', status: 'driven' },
     { id: 'dyplink', name: 'Dyplink AS', line: 'Full-stack internship with a project from planning to MVP', year: 'Aug–Sep 2026', status: 'driven', fastestLap: true },
     { id: 'india', name: 'Goa, India', line: 'Bachelor thesis for Mjøsbil, working with Kilowott', year: 'Jan 2027', status: 'next', corner: 'Turn 18' },
     { id: 'unknown', name: '???', line: 'Who knows what is next', year: '', status: 'next', corner: 'Start/finish' },

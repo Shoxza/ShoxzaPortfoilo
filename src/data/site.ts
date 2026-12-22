@@ -60,7 +60,8 @@ export const site: Site = {
       description:
         "A browser extension that hides F1 content on YouTube and Instagram until you've watched the race.",
       features: [
-        "Hides F1 content on YouTube and Instagram until you've watched the race",
+        'Auto mode that only blocks on race weekends',
+        'Hide all F1 content or only the results',
         'Works in Firefox and Chrome/Edge from one TypeScript codebase',
       ],
       links: [],
@@ -172,11 +173,11 @@ export const site: Site = {
       kind: 'school',
       year: 2026,
       stack: ['MongoDB', 'Express', 'React', 'Node'],
-      description: 'A full-stack MERN Poker dice game built as a team for the Full-stack Web Development exam.',
+      description: 'A full-stack MERN poker dice game built as a team for the Full-stack Web Development exam.',
       features: [
         "Dice rolled on the server, so players can't cheat",
         'Matchmaking and tournaments',
-        'ELO rating leaderboard',
+        'Elo rating leaderboard',
         'Comments, JWT login and admin pages',
         'Play as a guest or against the computer, no sign-up',
       ],
@@ -268,7 +269,7 @@ export const site: Site = {
         'Marketing the team with the website',
         'Team page showing the members',
       ],
-      role: 'HTML Website, team project',
+      role: 'HTML website, team project',
       links: ['https://www.gjoviktech.no'],
       visual: {
         kind: 'images',
@@ -295,7 +296,7 @@ export const site: Site = {
         'Marketing the association with the website',
         "Giving students and businesses information about Darling's events and services",
       ],
-      role: 'React Website, Team lead',
+      role: 'React website, team lead',
       links: ['https://www.darlinglinjeforening.no'],
       visual: {
         kind: 'images',
@@ -326,7 +327,7 @@ export const site: Site = {
     },
     {
       org: 'NTNU',
-      role: 'Teaching assistant',
+      role: 'Student assistant',
       logo: { src: '/sponsors/ntnu.svg', alt: 'NTNU' },
       seasons: [26],
     },

@@ -17,7 +17,7 @@ test('voluntary work roles and seasons', () => {
   expect(site.crew.map(c => [c.org, c.role, c.seasons])).toEqual([
     ['Gjøvik Technology Racing', 'Web developer', [25, 26, 27]],
     ['Darling', 'Web committee leader', [26, 27]],
-    ['NTNU', 'Teaching assistant', [26]],
+    ['NTNU', 'Student assistant', [26]],
     ['NTNU', 'Reference group member', [24, 25, 26]],
   ])
 })
