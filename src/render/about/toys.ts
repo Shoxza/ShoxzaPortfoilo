@@ -114,7 +114,7 @@ function distance(a: About): string {
   <p class="note">Your location stays in your browser. Nothing is sent anywhere.</p>
   <button class="locate" type="button">Show my distance</button>
   <p class="distance-out" aria-live="polite"></p>
-  <div class="world-wrap" role="region" aria-label="World map. Drag or use the arrow keys to move it; scroll, pinch or use plus and minus to zoom.">
+  <div class="world-wrap" role="region" aria-label="World map. Drag or use the arrow keys to move it; pinch, hold Ctrl and scroll, or use plus and minus to zoom.">
     <div class="map-ctrl">
       <button class="zoom-in" type="button" aria-label="Zoom in">+</button>
       <button class="zoom-out" type="button" aria-label="Zoom out">−</button>

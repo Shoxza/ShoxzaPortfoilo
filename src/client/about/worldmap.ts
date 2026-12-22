@@ -145,8 +145,8 @@ function toMap(svg: SVGSVGElement, clientX: number, clientY: number): Pt | undef
 
 /**
  * Sizes the dots and pins for the map as drawn (again whenever the card resizes), and makes it
- * explorable: drag to pan, wheel or pinch to zoom, the zoom buttons, and arrow keys, + - and 0
- * when the map has focus.
+ * explorable: drag to pan, Ctrl + wheel or pinch to zoom, the zoom buttons, and arrow keys, + - and
+ * 0 when the map has focus. A plain wheel or an up/down swipe scrolls the page as usual.
  */
 export function initWorldMap(root: Document): void {
   const svg = root.querySelector<SVGSVGElement>('#distance svg.world')
@@ -192,10 +192,12 @@ export function initWorldMap(root: Document): void {
   svg.addEventListener('pointerup', up)
   svg.addEventListener('pointercancel', up)
 
-  // Wheel or trackpad zooms around the pointer.
+  // Ctrl (or Cmd) + wheel zooms around the pointer; browsers report a trackpad pinch the same way.
+  // A plain wheel is left alone, so the map never traps the page's scroll.
   svg.addEventListener(
     'wheel',
     e => {
+      if (!e.ctrlKey && !e.metaKey) return
       e.preventDefault()
       const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
       go(zoomView(view(), Math.exp(dy * 0.0015), toMap(svg, e.clientX, e.clientY)))

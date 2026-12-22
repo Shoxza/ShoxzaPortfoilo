@@ -52,6 +52,31 @@ test('a deep link selects that project on load', () => {
   expect(visible()).toEqual(['anti-f1-spoiler'])
 })
 
+test('a deep link brings the project into view on load: the board on desktop, its row on mobile', () => {
+  const into = vi.fn()
+  Element.prototype.scrollIntoView = into
+  setup('#gtr')
+  expect(into.mock.contexts).toEqual([document.querySelector('.board')])
+  into.mockClear()
+  setup('#gtr', true)
+  expect(into.mock.contexts).toEqual([row('gtr')])
+  into.mockClear()
+  setup()
+  setup('#contact')
+  expect(into).not.toHaveBeenCalled()
+})
+
+test('a reload with a project in the address leaves the scroll position to the browser', () => {
+  const into = vi.fn()
+  Element.prototype.scrollIntoView = into
+  const real = performance.getEntriesByType
+  performance.getEntriesByType = (() => [{ type: 'reload' }]) as unknown as typeof real
+  const { sel } = setup('#gtr')
+  performance.getEntriesByType = real
+  expect(sel.current()).toBe('gtr')
+  expect(into).not.toHaveBeenCalled()
+})
+
 test('a hash that is not a project selects the first and leaves the hash alone', () => {
   const { sel } = setup('#contact')
   expect(sel.current()).toBe('raceassistant')

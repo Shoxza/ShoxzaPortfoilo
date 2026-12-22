@@ -56,9 +56,13 @@ test('League: slow clicks start the count again', () => {
   expect(document.documentElement.classList.contains('egg-bright')).toBe(false)
 })
 
-test('the hyphen shouts, then the toast goes away', () => {
+test('the hyphen shouts on the third quick click, then the toast goes away', () => {
   initEggs(document, { reduced: true })
-  ;(document.querySelector('[data-egg="dash"]') as HTMLElement).click()
+  const dash = document.querySelector('[data-egg="dash"]') as HTMLElement
+  dash.click()
+  dash.click()
+  expect(document.querySelector('.egg-toast')).toBeNull()
+  dash.click()
   const toast = document.querySelector('.egg-toast')!
   expect(toast.textContent).toBe(MISINPUT)
   expect(toast.classList.contains('show')).toBe(true)
@@ -88,7 +92,12 @@ test('the portrait says "You picked me?! That means you should hire me now." in 
 test('the eggs load on the first click, and that click still counts', async () => {
   vi.useRealTimers()
   armEggs(document, { reduced: true })
-  ;(document.querySelector('[data-egg="dash"]') as HTMLElement).click()
+  const dash = document.querySelector('[data-egg="dash"]') as HTMLElement
+  dash.click()
+  await new Promise(r => setTimeout(r, 50))
+  expect(document.querySelector('.egg-toast')).toBeNull()
+  dash.click()
+  dash.click()
   await vi.waitFor(() => expect(document.querySelector('.egg-toast')?.textContent).toBe(MISINPUT))
 })
 

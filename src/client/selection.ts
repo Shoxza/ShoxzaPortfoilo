@@ -167,6 +167,12 @@ export function initSelection(root: Document, opts: SelectionOptions) {
     else place()
   })
 
+  /** Scroll to a project: its row and drawer on mobile, the board on desktop. */
+  const reveal = (slug: string, behavior: ScrollBehavior) => {
+    const target = opts.mobileQuery.matches ? rows[slugs.indexOf(slug)] : root.querySelector<HTMLElement>('.board')
+    target?.scrollIntoView?.({ block: 'start', behavior })
+  }
+
   /**
    * Open a project from elsewhere on the page (the toolbox's project links) and bring it into view:
    * its row and drawer on mobile, the board on desktop. Never closes it, unlike tapping its row.
@@ -174,8 +180,7 @@ export function initSelection(root: Document, opts: SelectionOptions) {
   const open = (slug: string) => {
     if (!slugs.includes(slug)) return
     if (slug !== current || closed) select(slug)
-    const target = opts.mobileQuery.matches ? rows[slugs.indexOf(slug)] : root.querySelector<HTMLElement>('.board')
-    target?.scrollIntoView({ block: 'start', behavior: opts.reduced ? 'auto' : 'smooth' })
+    reveal(slug, opts.reduced ? 'auto' : 'smooth')
     rows[slugs.indexOf(slug)].focus({ preventScroll: true })
   }
   root.querySelectorAll<HTMLAnchorElement>('a[data-open]').forEach(a =>
@@ -185,6 +190,11 @@ export function initSelection(root: Document, opts: SelectionOptions) {
     }),
   )
 
-  show(slugFromHash(location.hash, slugs))
+  const first = slugFromHash(location.hash, slugs)
+  show(first)
+  // A link straight to a project (/#gtr) lands on it. Its article's id is p-gtr, so the browser won't
+  // scroll there itself. Not on reload or back/forward: there the browser restores the scroll position.
+  const nav = performance.getEntriesByType?.('navigation')[0] as PerformanceNavigationTiming | undefined
+  if (location.hash === `#${first}` && (!nav || nav.type === 'navigate')) reveal(first, 'instant')
   return { select, open, current: () => current }
 }

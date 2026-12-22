@@ -288,3 +288,19 @@ describe('distance map', () => {
     expect(v.y + v.h).toBeLessThanOrEqual(138)
   })
 })
+
+test('the map lets a plain wheel scroll the page; Ctrl (or a trackpad pinch) and the wheel zooms', async () => {
+  const { initWorldMap } = await import('../src/client/about/worldmap')
+  document.body.innerHTML = '<div id="distance"><div class="world-wrap"><svg class="world" viewBox="0 0 360 138"></svg></div></div>'
+  initWorldMap(document)
+  const svg = document.querySelector('svg.world')!
+  const wheel = (ctrlKey: boolean) => {
+    const e = new WheelEvent('wheel', { deltaY: -300, ctrlKey, cancelable: true, bubbles: true })
+    svg.dispatchEvent(e)
+    return e.defaultPrevented
+  }
+  expect(wheel(false)).toBe(false)
+  expect(svg.getAttribute('viewBox')).toBe('0 0 360 138')
+  expect(wheel(true)).toBe(true)
+  expect(svg.getAttribute('viewBox')).not.toBe('0 0 360 138')
+})

@@ -2,7 +2,7 @@
  * Easter eggs, for friends who poke around. Hooks are data-egg attributes in the markup:
  * - league (the League of Legends picture, About): click it 5 times and an ice bird flies up out
  *   of it to the top of the page, then the whole page goes bright and frosty for 10 seconds.
- * - dash (the hyphen in "Hughes-Tretnes"): a toast shouts at you.
+ * - dash (the hyphen in "Hughes-Tretnes"): click it 3 times and a toast shouts at you.
  * - f1 (the F1 26 picture, About): a reaction GIF pops up.
  * - thunder (the OKC Thunder ticket, About): click it 5 times and a Thunder highlight pops up.
  * - me (the portrait, About): a message in the console.
@@ -12,6 +12,7 @@
 
 export const BRIGHT_MS = 10_000
 export const LEAGUE_CLICKS = 5
+export const DASH_CLICKS = 3
 export const MISINPUT = 'ITS A MISSINPUT CALM THE F*** DOWN'
 export const REACTION = '/easter/f1-reaction.webp'
 export const THUNDER = '/easter/thunder.webp'
@@ -46,15 +47,15 @@ export function initEggs(doc: Document, { reduced, log = console.log }: Opts): v
       el.addEventListener('click', () => fn(el))
       el.addEventListener(REPLAY, () => fn(el))
     })
-  /** Runs fn on the 5th quick click in a row (each within 1.5s of the last). */
-  const fiveQuick = (fn: (el: HTMLElement) => void) => {
+  /** Runs fn on the nth quick click in a row (each within 1.5s of the last). */
+  const quick = (n: number, fn: (el: HTMLElement) => void) => {
     let clicks = 0
     let last = 0
     return (el: HTMLElement) => {
       const now = Date.now()
       clicks = now - last < 1500 ? clicks + 1 : 1
       last = now
-      if (clicks < LEAGUE_CLICKS) return
+      if (clicks < n) return
       clicks = 0
       fn(el)
     }
@@ -117,17 +118,19 @@ export function initEggs(doc: Document, { reduced, log = console.log }: Opts): v
   }
   on(
     'league',
-    fiveQuick(el => {
+    quick(LEAGUE_CLICKS, el => {
       if (Date.now() < brightUntil) return brighten()
       if (reduced || typeof el.animate !== 'function') brighten()
       else flyFrom(el)
     }),
   )
 
-  // The hyphen: a toast, and the hyphen jolts.
+  // The hyphen: three quick clicks for a toast, and the hyphen jolts.
   let toast: HTMLElement | undefined
   let toastTimer: ReturnType<typeof setTimeout> | undefined
-  on('dash', dash => {
+  on(
+    'dash',
+    quick(DASH_CLICKS, dash => {
       if (!toast) {
         toast = doc.createElement('div')
         toast.className = 'egg-toast'
@@ -143,13 +146,14 @@ export function initEggs(doc: Document, { reduced, log = console.log }: Opts): v
       dash.classList.remove('hit')
       void dash.offsetWidth
       dash.classList.add('hit')
-  })
+    }),
+  )
 
   // F1 26: the reaction GIF (one loop is about 5.5s).
   on('f1', () => popUp(REACTION, 'An unimpressed F1 driver', 281, 498, 6000))
 
   // OKC Thunder: five quick clicks for a highlight (two loops).
-  on('thunder', fiveQuick(() => popUp(THUNDER, 'An OKC Thunder highlight', 270, 270, 5000)))
+  on('thunder', quick(LEAGUE_CLICKS, () => popUp(THUNDER, 'An OKC Thunder highlight', 270, 270, 5000)))
 
   // The portrait.
   on('me', () =>
