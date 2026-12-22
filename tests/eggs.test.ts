@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
-import { BRIGHT_MS, MISINPUT, REACTION, THUNDER, initEggs } from '../src/client/eggs'
+import { BRIGHT_MS, MISINPUT, REACTION, THUNDER, VERSTAPPEN, initEggs } from '../src/client/eggs'
 import { armEggs } from '../src/client/egg-hooks'
 import { SOURCE, printPitBoard } from '../src/client/podium'
 import { dashEgg } from '../src/render/eggs'
@@ -10,7 +10,7 @@ beforeEach(() => {
   document.documentElement.className = ''
   document.body.innerHTML = `
     <p>Ben Hughes${'<span class="egg-dash" data-egg="dash">-</span>'}Tretnes</p>
-    <img data-egg="league"><img data-egg="f1"><img data-egg="me"><button data-egg="thunder"></button>`
+    <img data-egg="league"><img data-egg="f1"><img data-egg="me"><button data-egg="thunder"></button><button data-egg="max"></button>`
 })
 afterEach(() => vi.useRealTimers())
 
@@ -34,7 +34,7 @@ test('the console: the race result first (me if you hire me, me, then the reader
   expect(board.P3.Driver).toBe('You')
 })
 
-test('League: five quick clicks light the page up for 10 seconds; four do nothing', () => {
+test('League: five quick clicks light the page up for 5 seconds; four do nothing', () => {
   initEggs(document, { reduced: true })
   const league = document.querySelector('[data-egg="league"]') as HTMLElement
   for (let i = 0; i < 4; i++) league.click()
@@ -110,6 +110,34 @@ test('OKC Thunder: five quick clicks pop up the highlight; four do nothing', () 
   expect(document.querySelector('.egg-pop img')!.getAttribute('src')).toBe(THUNDER)
   vi.advanceTimersByTime(5000)
   expect(document.querySelector('.egg-pop')).toBeNull()
+})
+
+test('Red Bull: three quick clicks play the Verstappen clip; two do nothing, and it closes when it ends', () => {
+  const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  initEggs(document, { reduced: true })
+  const max = document.querySelector('[data-egg="max"]') as HTMLElement
+  max.click()
+  max.click()
+  expect(document.querySelector('.egg-pop')).toBeNull()
+  max.click()
+  const video = document.querySelector('.egg-pop video') as HTMLVideoElement
+  expect(video.getAttribute('src')).toBe(VERSTAPPEN)
+  expect(video.muted).toBe(false)
+  expect(play).toHaveBeenCalledTimes(1)
+  video.dispatchEvent(new Event('ended'))
+  expect(document.querySelector('.egg-pop')).toBeNull()
+  play.mockRestore()
+})
+
+test('Red Bull: if the browser blocks sound, the clip plays muted', async () => {
+  const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValueOnce(new DOMException('', 'NotAllowedError')).mockResolvedValue()
+  initEggs(document, { reduced: true })
+  const max = document.querySelector('[data-egg="max"]') as HTMLElement
+  for (let i = 0; i < 3; i++) max.click()
+  await vi.advanceTimersByTimeAsync(0)
+  expect((document.querySelector('.egg-pop video') as HTMLVideoElement).muted).toBe(true)
+  expect(play).toHaveBeenCalledTimes(2)
+  play.mockRestore()
 })
 
 test("the replayed first click doesn't run the egg's other click handlers twice", async () => {

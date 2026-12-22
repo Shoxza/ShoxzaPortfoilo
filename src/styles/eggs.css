@@ -63,7 +63,7 @@
   transform-origin: left bottom;
 }
 
-/* 10 seconds of bright: a full-screen layer that brightens everything behind it, with frost
+/* 5 seconds of bright: a full-screen layer that brightens everything behind it, with frost
    round the edges. (A filter on <html> isn't drawn by every browser; backdrop-filter is.) */
 .egg-frost {
   position: fixed;
@@ -81,7 +81,7 @@ html.egg-bright .egg-frost {
   opacity: 1;
 }
 
-/* The reaction picture. */
+/* The pop-up: a reaction GIF or a clip. */
 .egg-pop {
   padding: 0;
   border: 3px solid var(--medium);
@@ -90,7 +90,7 @@ html.egg-bright .egg-frost {
   cursor: pointer;
   box-shadow: 0 20px 60px rgb(0 0 0 / 0.6);
 }
-.egg-pop img {
+.egg-pop :is(img, video) {
   display: block;
   width: 100%;
   height: auto;

@@ -27,7 +27,7 @@ export interface Ticket {
   /** Optional team logo (a file in public/sports/), drawn to suit the stub's colour. */
   logo?: { src: string; width: number; height: number }
   /** A hidden easter egg on this ticket (client/eggs.ts). */
-  egg?: 'thunder'
+  egg?: 'thunder' | 'max'
 }
 
 /** A game on the "Games I'm playing" list. */
@@ -110,6 +110,7 @@ export const about: About = {
       fact: '',
       colors: ['#121F45', '#ffc906'],
       logo: { src: '/sports/red-bull-racing.webp', width: 150, height: 72 },
+      egg: 'max',
     },
     {
       team: 'OKC Thunder',
