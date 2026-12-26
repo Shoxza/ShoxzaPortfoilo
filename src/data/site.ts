@@ -8,7 +8,7 @@ export const profile: Profile = {
   name: 'Ben Hughes-Tretnes',
   number: 26,
   tagline: 'Web development student at NTNU Gjøvik',
-  pitch: 'I build websites and web apps from the first plan to launch, mostly with React, Node and TypeScript.',
+  pitch: 'I build websites and web apps from ideation to launch, mostly with React, Node and TypeScript.',
   location: 'Gjøvik, Norway',
   contactNote: 'Get in touch about work, a project, or just to talk F1.',
   email: 'benjaminhughes19@hotmail.com',
